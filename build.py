@@ -58,7 +58,7 @@ C = [
  ("aml", "Emergency call location", "Services", "Sends your location to the emergency services during an emergency call, where that's supported (AML).", 3, "medium", "A new one over the open phone and location services", [], None, r"sailfish-aml"),
  ("exchange", "Microsoft Exchange", "Services", "Mail, calendar and contacts from Exchange (ActiveSync).", 1, "hard", "Nothing open for the same servers. IMAP, CalDAV and CardDAV do the job if the server offers them", [], H+"Accounts_Setup/Setup_Exchange_Account/", r"sailfish-eas|sailfisheas|qmf-eas"),
  ("accounts", "Accounts and sync", "Services", "Signing in to online services, and syncing calendars and contacts.", 3, "medium", "The closed parts are mostly sign-in screens", ["buteo-syncfw"], A+"Apps_and_MW/Accounts_and_SSO/", r"accounts|signon|jollasignon|buteo-sync|socialcache|sailfish-account|jolla-signon|libsailfishkeyprovider"),
- ("sharing", "Sharing between apps", "Services", "The Share menu and where it can send things.", 2, "easy", "Small add-ons", ["transfer-engine"], None, r"transferengine|sailfishshare|sailfish-nfcshare|contentaction"),
+ ("sharing", "Sharing between apps", "Services", "The Share menu and where it can send things. The engine is open, but Jolla's add-ons for Bluetooth, email and messages come from a separate closed project.", 2, "easy", "Small add-ons", ["transfer-engine"], None, r"transferengine|sailfishshare|sailfish-nfcshare|contentaction"),
  ("android", "Android app support", "Services", "Runs Android apps (AppSupport, with microG in place of Google services). Android and microG have a lot of open code, but nearly all the packages they come in are labelled proprietary, and this page goes by the label.", 3, "hard", "Waydroid is open, but people [report that it doesn't work](https://forum.sailfishos.org/t/waydroid-on-new-jolla-phone-2026/35883) on this phone yet", [], D+"Android_Compatibility/", r"appsupport|alien|apkd|libqapk|^lxc"),
  ("secrets", "Password and key storage", "Services", "Keeps passwords and keys for apps.", 3, "", "", ["sailfish-secrets"], A+"Apps_and_MW/Secrets_and_Crypto/", r"sailfishsecrets|sailfishcrypto|sqlcipher|libtls-padding"),
  ("sandbox", "App sandbox", "Services", "Limits what sandboxed apps may use.", 4, "", "", ["sailjail", "sailjail-permissions"], D+"Security/", r"sailjail|firejail|xdg-dbus-proxy"),
@@ -87,6 +87,18 @@ C = [
 FORCE = {"drivers": 0.0}  # The licence label is about the packaging, not the driver files.
 
 
+# What small closed packages do, where the name doesn't say it.
+NOTES = {
+    "ngfd-settings-sailfish": "Settings for ngfd, the open service that plays sounds and vibrates for calls, messages and alarms. They set what each event sounds and feels like. The ngfd project has open example settings.",
+    "ofono-vendor-mtk-radio-plugin": "Lets the open phone service, oFono, use MediaTek modems.",
+    "connman-configs-sailfish": "Settings for ConnMan, the open network service.",
+    "obexd-contentfilter-helper": "A tiny script (329 bytes) for files received over Bluetooth.",
+    "mtp-vendor-configuration-sailfish": "Settings for copying files to a computer over USB.",
+    "systemd-config-sailfish": "Settings for systemd, the open program that starts everything.",
+    "jolla-actdead-charging": "The charging animation while the phone is off.",
+    "transferengine-plugin-bluetooth": "Sends files over Bluetooth.",
+    "transferengine-plugins": "More places to send files to, such as email, messages and online services.",
+}
 KNOWN = r"GPL|BSD|MIT|ASL|Apache|MPL|zlib|ISC|Public Domain|OpenSSL|OFL|AFL|IJG|libtiff|Boost|FTL|CC0"
 
 
@@ -120,10 +132,11 @@ def main(tsv, repofile):
         share = FORCE.get(cid, sum(p["open"] for p in real) / len(real))
         out.append(dict(id=cid, name=name, layer=layer, what=what, importance=imp, open=round(100 * share), share=round(share, 6),
                         packages=len(real), closed=sorted(p["name"] for p in real if not p["open"]), mixed=sorted(p["name"] for p in real if p["open"] == .5),
-                        opened=sorted(p["name"] for p in real if p["open"] == 1), swap=swap or None, replacement=how or None, repos=links, docs=docs))
+                        opened=sorted(p["name"] for p in real if p["open"] == 1), notes={p["name"]: NOTES[p["name"]] for p in real if p["name"] in NOTES}, swap=swap or None, replacement=how or None, repos=links, docs=docs))
     every = [p for ps in parts.values() for p in ps if p["counts"]]
     s = lambda cs, w: round(sum(100 * c["share"] * w(c) for c in cs) / sum(w(c) for c in cs))
     sail = [c for c in out if c["layer"] in ("UI", "Apps", "Services")]
+    assert not set(NOTES) - {p["name"] for p in every}
     data = dict(system="Sailfish OS", version="5.2.0.22", device="Jolla Phone (2026)", checked="2026-12-31",
                 scores=dict(weighted=s(out, lambda c: c["importance"]), visible=s(sail, lambda c: c["importance"]),
                             packages=round(100 * sum(p["open"] for p in every) / len(every))),
