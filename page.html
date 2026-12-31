@@ -22,8 +22,9 @@ p{margin:0 0 12px;max-width:68ch}a{color:inherit;text-underline-offset:3px}
 .blocks a{flex:var(--w) 1 calc(var(--w)*30px + 40px);min-height:44px;padding:6px 9px;border-radius:5px;color:var(--on);text-decoration:none;font-size:13px;line-height:1.2;font-weight:500;display:flex;align-items:center;background:linear-gradient(90deg,var(--open) var(--o),var(--shut) var(--o))}
 .blocks a:hover{outline:2px solid #fff}:focus-visible{outline:3px solid light-dark(#0b6f86,#7fdcd6);outline-offset:2px}.sea :focus-visible{outline-color:#fff}
 .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-bottom:36px}.facts b{display:block;font-size:40px;line-height:1.1;font-weight:800}
-.why{margin-bottom:44px}.why ul{list-style:none;padding:0;margin:22px 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 32px}.why li{border-top:4px solid var(--shut);padding-top:10px}.why li p{margin:4px 0 0}
+.why{margin-bottom:44px}.why ul{list-style:none;padding:0;margin:22px 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 32px}.why li{border-top:4px solid var(--shut);padding-top:10px}.why li p{margin:4px 0 0}
 table{width:100%;border-collapse:collapse;margin:18px 0}th,td{text-align:left;padding:9px 12px 9px 0;border-top:1px solid var(--line);vertical-align:top}thead th{border:0}tbody th{font-weight:500}td i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:7px;border:1px solid light-dark(#0b243055,transparent)}.o{background:var(--open)}.c{background:var(--shut)}
+.hl{background:var(--shut);color:var(--on);border-radius:8px;padding:18px 20px 8px;margin:16px 0 20px;max-width:760px}.hl strong{font-size:20px;line-height:1.25}.hl table{margin:8px 0 12px;font-size:15px}.hl th{width:90px}.hl th,.hl td{border-color:#0b243040;overflow-wrap:anywhere;padding-block:6px}.hl code{overflow-wrap:anywhere;font-size:14px}
 .bar{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 6px}
 input,select,button{font:16px Figtree,system-ui,sans-serif;color:var(--ink);background:var(--field);border:1px solid var(--dim);border-radius:7px;min-height:44px;padding:0 12px}
 #q{flex:1 1 220px}button{cursor:pointer;font-weight:500}
@@ -39,76 +40,103 @@ details{font-size:14px}summary{cursor:pointer;padding:6px 0}details code{font-si
 <header class="band sea"><div class="in">
 <div class="top"><div><h1>Sailfish is open underneath and mostly closed where you touch it</h1>
 <p>The Linux base and most of the middle are open source. The home screen, the UI toolkit and most of the everyday apps are not.</p></div>
-<div class="score" aria-live="polite"><b id="vis"></b><span>of the part that makes it Sailfish is open: UI, apps and services, by importance</span></div></div>
+<div class="score" aria-live="polite"><b id="vis"></b><span>openness score for what makes it Sailfish: UI, apps and services, weighted by importance</span></div></div>
 <div class="key"><span><i style="background:var(--open)"></i>Open source</span><span><i style="background:var(--shut)"></i>Closed</span><span>Most important first in each layer. Tap a part for details.</span></div>
 <div id="map"></div></div></header>
 <main class="band"><div class="in">
-<div class="facts"><div><b id="all"></b>of the whole system, by importance</div><div><b id="pk"></b><span id="pkt"></span></div><div><b id="easy"></b><span id="easyt"></span></div></div>
+<div class="facts"><div><b id="all"></b>openness score for everything installed, weighted by importance</div><div><b id="pk"></b><span id="pkt"></span></div><div><b id="easy"></b><span id="easyt"></span></div></div>
 <section class="why" id="why"><h2>Why it matters</h2>
-<p>If a part is open, anyone can fix it, change it and share the result. If it's closed, people can ask for a change, but only Jolla can make it part of the system.</p>
+<p>If a part is open, anyone can fix it, change it and share the result. If it's closed, people can ask for a change, but they can't publish their own version. Jolla decides what goes into its own releases either way.</p>
 <p>Android shows the difference. Its open source version, AOSP, includes the parts you see and touch. That's what lets others build whole systems from it:</p>
-<p><strong><a href="https://grapheneos.org/features">GrapheneOS</a></strong> adds privacy controls, such as switches that block an app's network or sensor access. <strong><a href="https://lineageos.org/">LineageOS</a></strong> gives phones from more than 20 makers a longer life. Nobody can publish a full system like that from Sailfish without Jolla's permission, because the home screen and Silica are closed.</p>
+<p><strong><a href="https://grapheneos.org/features">GrapheneOS</a></strong> adds privacy controls, such as switches that block an app's network or sensor access. <strong><a href="https://lineageos.org/">LineageOS</a></strong> gives phones from more than 20 makers a longer life. Sailfish can't be used that way as it is. The home screen and parts of Silica are closed, so anyone building on it needs Jolla's permission or replacements for them.</p>
 <table><thead><tr><th>Part</th><th>Android (AOSP)</th><th>Sailfish OS</th></tr></thead><tbody>
-<tr><th>Home screen</th><td><i class="o"></i>Open</td><td><i class="c"></i>Closed</td></tr>
-<tr><th>UI toolkit</th><td><i class="o"></i>Open</td><td><i class="c"></i>Closed</td></tr>
-<tr><th>Settings</th><td><i class="o"></i>Open</td><td><i class="c"></i>Closed</td></tr>
-<tr><th>Main app store</th><td><i class="c"></i>Closed (Google Play)</td><td><i class="c"></i>Closed (Jolla Store)</td></tr>
-<tr><th>Phone maker's drivers</th><td><i class="c"></i>Mostly closed</td><td><i class="c"></i>Mostly closed</td></tr>
-<tr><th>How the open parts are made</th><td>In private, <a href="https://source.android.com/">published twice a year</a></td><td>In public, on <a href="https://github.com/sailfishos">GitHub</a></td></tr></tbody></table>
-<h3>What that looks like on a phone</h3><p>Three examples from Sailfish OS 5.2. People can want different things here, and open code lets them have it.</p>
+<tr><th>Home screen</th><td><i class="o"></i>Open</td><td><i class="c"></i>Mostly closed</td></tr>
+<tr><th>UI toolkit</th><td><i class="o"></i>Open</td><td><i class="c"></i>Partly closed</td></tr>
+<tr><th>Settings</th><td><i class="o"></i>Open</td><td><i class="c"></i>Mostly closed</td></tr>
+<tr><th>Main app store</th><td>Not included. Google Play is separate, and closed</td><td><i class="c"></i>Closed (Jolla Store)</td></tr>
+<tr><th>Phone maker's drivers</th><td><i class="c"></i>Often closed</td><td><i class="c"></i>Often closed</td></tr>
+<tr><th>Where the open parts are made</th><td>Mostly inside Google, <a href="https://source.android.com/">published twice a year</a> since 2026</td><td>Many in public, on <a href="https://github.com/sailfishos">GitHub</a></td></tr></tbody></table>
+<h3>What that looks like on a phone</h3><p>Four examples from Sailfish OS 5.2. People can want different things here, and open code lets them have it.</p>
 <ul><li><h3>Closing apps by swiping</h3><p>A swipe down from a top corner closes the app, which is easy to do by accident in a game. The Gestures settings have no switch to turn it off.</p></li>
 <li><h3>Searching for an app</h3><p>The app grid has no search. <a href="https://forum.sailfishos.org/t/feature-request-app-search-bar/29838">People asked for it</a>, and someone made <a href="https://forum.sailfishos.org/t/patchmanager-patch-app-list-and-search/32582">an unofficial patch</a>.</p></li>
-<li><h3>Recording the screen</h3><p>Android has had <a href="https://www.androidcentral.com/how-use-screen-recorder-android-11">a built-in recorder</a> since Android 11 in 2020. On Sailfish you need <a href="https://github.com/coderus/screenrecorder">a community app</a>.</p></li></ul>
-<p>Patches like that work because parts of the home screen can be read and edited on the phone, even though the licence is closed. A system update can break them.</p>
-<p>Open code isn't enough by itself. Someone still has to do the work, and it doesn't make a system private or pleasant on its own. It means that nobody has to wait for one company.</p>
+<li><h3>Searching in Settings</h3><p>Settings has no search either, so you have to know or guess where something is. It's easy to forget what you came for on the way.</p></li>
+<li><h3>Recording the screen</h3><p>Android has had <a href="https://www.androidcentral.com/how-use-screen-recorder-android-11">a built-in recorder</a> since Android 11 in 2020. On Sailfish you need <a href="https://forum.sailfishos.org/t/coderus-screenrecorder-fork/34715">a community app</a>.</p></li></ul>
+<h3>Why not just use patches?</h3>
+<p>Because the home screen is closed, people share changes as unofficial patches. You have to trust whoever made them, and an update can break them. Many are old, too: of the 279 patches for all parts of the system in <a href="https://coderus.openrepos.net/pm2/projects/">Patchmanager's catalogue</a>, 135 don't list any Sailfish 5 version, and 124 of those haven't been updated since before 2024 (checked 31 December 2026). Some may still work, but you have to try.</p>
+<p>If the home screen were open, the same work could be offered to Jolla, reviewed, and built in with a switch in Settings. That already works where the code is open. In Jolla's <a href="https://github.com/sailfishos/sailfish-settings-labs">Settings Labs</a>, started in October 2026, Jolla has accepted two settings pages from a community developer: <a href="https://github.com/sailfishos/sailfish-settings-labs/pull/2">quick app switching</a> and <a href="https://github.com/sailfishos/sailfish-settings-labs/pull/3">adjustable swipe edges</a>. Both could already be changed, but <a href="https://forum.sailfishos.org/t/quick-app-switch-gesture-finally-works-in-4-0-1-please-enable-it/4819">only with hidden settings</a>. The new pages aren't in Sailfish OS 5.2.0.22.</p>
+<h3 id="withdrawn">Public code can disappear again</h3>
+<p>In September and October 2023, people noticed that Jolla had put several closed parts on GitHub, now under the BSD licence, such as the <a href="https://forum.sailfishos.org/t/recently-released-repositories/16786/2">file manager</a>, <a href="https://forum.sailfishos.org/t/recently-released-repositories/16786/11">device encryption</a> and <a href="https://forum.sailfishos.org/t/recently-released-repositories/16786/16">device policy</a>. By 13 October <a href="https://forum.sailfishos.org/t/recently-released-repositories/16786/23">they were hidden again</a>. Jolla was in a court-supervised restructuring and <a href="https://forum.sailfishos.org/t/re-organisation-of-jolla-company/17133/17">said it wouldn't publish components meanwhile</a>. It didn't say why it hid the ones already published.</p>
+<p>Some have come back since, such as Weather and the Gallery and account components. In September 2025 Jolla also <a href="https://forum.sailfishos.org/t/open-sourcing-proceeding/24689">listed device encryption</a> for opening that autumn, but its old page still gave a 404 error on 31 December 2026. The file manager is missing too:</p>
+<div class="hl"><p><strong>The file manager is still labelled BSD in Sailfish OS 5.2.0.22, but its GitHub link is a 404.</strong></p>
+<table><tbody><tr><th>Package</th><td>sailfish-components-filemanager 0.2.27</td></tr><tr><th>Licence</th><td>BSD</td></tr><tr><th>Link</th><td><a href="https://github.com/sailfishos/sailfish-components-filemanager">github.com/sailfishos/sailfish-components-filemanager</a></td></tr><tr><th>Checked</th><td>31 December 2026: 404, page not found</td></tr></tbody></table>
+<p>On a Sailfish phone, see it with <code>rpm -qi sailfish-components-filemanager</code></p></div>
+<p>The licence can't normally be taken back from people who already have a copy, and <a href="https://github.com/icefishos/sailfish-components-filemanager">one from 2023</a> with the same version number is still online. In a copy of the device policy project, <a href="https://github.com/icefishos/sailfish-policy/commit/13893973012e0859a6fd681f22cca63882b5507b">a change merged on 11 October 2023</a> still carries GitHub's valid signature, so that BSD version really was on GitHub.</p>
+<h3>Open isn't enough by itself</h3>
+<p>Someone still has to do the work, and it doesn't make a system private or pleasant on its own. It means that nobody has to wait for one company.</p>
 <h3>What if that company stops?</h3>
-<p>The open parts could carry on without Jolla. The closed ones would be stuck: nobody else could legally fix or update them unless whoever ended up owning them allowed it. People would have to write a new home screen, UI toolkit and everyday apps first.</p>
-<p>Android has been through this. When the company behind CyanogenMod <a href="https://www.geekwire.com/2016/open-source-lineage-project-rises-cyanogens-ashes-android-maker-abruptly-shuts-services/">shut it down in 2016</a>, its community took the open code and continued as LineageOS, which is still going.</p>
-<p>Jolla has had close calls: it <a href="https://liliputing.com/2015/11/sailfish-os-maker-jolla-announces-temporary-layoffs-debt-restructuring.html">filed for debt restructuring in 2015</a>, and its business <a href="https://en.wikipedia.org/wiki/Jolla">moved to a new company owned by its management in 2023</a>. Sailfish survived both times and Jolla is still opening more of it. Every part it opens is one less that depends on the company.</p></section>
-<h2>Every part</h2><p>Importance is an opinion, from 1 (optional) to 5 (it wouldn't be Sailfish without it). Change it and the scores follow. Your changes stay in this browser.</p>
+<p>The open parts could carry on without Jolla. The closed ones would be stuck: nobody else could normally share fixed versions of them unless whoever ended up owning them allowed it. People could still make patches and replacements, and a community version would need replacements for the home screen, the UI toolkit and the everyday apps. For the UI toolkit, that has already begun: <a href="https://github.com/nemomobile-ux/kremnium">Kremnium</a> and <a href="https://codeberg.org/decon/onyx">Onyx</a> are open replacements for Silica, though neither is complete.</p>
+<p>Android has been through this. When Cyanogen Inc. <a href="https://www.geekwire.com/2016/open-source-lineage-project-rises-cyanogens-ashes-android-maker-abruptly-shuts-services/">ended its services in 2016</a>, the people behind CyanogenMod took the open code and continued as LineageOS, which is still going.</p>
+<p>Jolla has had close calls: it <a href="https://liliputing.com/2015/11/sailfish-os-maker-jolla-announces-temporary-layoffs-debt-restructuring.html">filed for debt restructuring in 2015</a>, and its business <a href="https://jolla.com/about">was sold to a new company set up by its management in 2023</a>, after it became insolvent. Sailfish survived both times and Jolla is still opening more of it. Every part it opens is one less that depends on the company.</p></section>
+<section class="why" id="scoring"><h2>How the score works</h2>
+<p><strong>1. How open is each part?</strong> That's the share of its packages whose licence label is open. Gallery has 7 packages and 3 are open, so it's 43% open. A package labelled both proprietary and BSD counts as half. This comes from the package list, not from opinion, but a label can't show everything inside a package.</p>
+<p><strong>2. How important is it?</strong> Each part gets 1 to 5. This is an opinion, based on one question: how much would losing it affect using the phone, staying safe or keeping it working?</p>
+<table><thead><tr><th>Importance</th><th>Meaning</th><th>Parts</th></tr></thead><tbody id="scale"></tbody></table>
+<p><strong>3. Put together.</strong> A part's importance is the number of points it can earn, and it earns them by being open. Android app support can earn 3 points and gets very little. The browser can earn 4 and gets all 4. The Calculator can only earn 1, so being closed hardly matters.</p>
+<p id="sum"></p>
+<p><strong>Easy or hard to replace</strong> is a separate opinion and doesn't change the score. Easy: something open already does it, or only a small bit is closed. Some work: it could be built on parts that are already open. Hard: it's big, or there's no good alternative yet.</p></section>
+<h2>Every part</h2><p>These are the parts installed on one Jolla Phone (2026). Other phones can differ a little. Don't agree with an importance? Change it, and the scores follow. Your changes stay in this browser.</p>
 <div class="bar"><input id="q" type="search" placeholder="Search parts and packages" aria-label="Search parts and packages">
 <select id="f" aria-label="Show"><option value="">All parts</option><option value="shut">Not fully open</option><option value="open">Fully open</option><option value="hard">Closed and hard to replace</option></select>
 <select id="s" aria-label="Sort"><option value="gap">Biggest gaps first</option><option value="layer">By layer</option><option value="name">By name</option></select>
 <button id="reset" type="button">Reset importance</button></div>
 <p class="dim" id="n" aria-live="polite"></p><div id="list"></div></div></main>
-<footer class="band sea"><div class="in"><h2>How this was measured</h2><div class="notes" id="notes">
-<p><strong>Source.</strong> The package list of a Jolla Phone (2026) with Sailfish OS <span id="ver"></span>, without the community apps installed on it, using the licence each package states. Checked against Jolla's public GitHub repositories on <span id="date"></span>.</p>
-<p><strong>Openness of a part</strong> is the share of its packages that are open, by count, not by size or amount of code. Translation packs, empty packages and package groups are left out.</p>
-<p><strong>The scores</strong> are averages weighted by importance. How the system is split into parts is also a choice, so read them as a rough guide, not an exact measurement.</p>
-<p><strong>One correction by hand.</strong> The phone maker's driver package says it's open, but that covers the packaging, not the drivers inside. It counts as closed here.</p>
-<p><strong>Silica is less clear than it looks.</strong> Its licence file says the QML files are BSD, while the package is marked proprietary. It counts as closed until Jolla clears that up.</p>
+<footer class="band sea"><div class="in"><h2>Where the data comes from</h2><div class="notes" id="notes">
+<p><strong>Source.</strong> The package list of a Jolla Phone (2026) with Sailfish OS <span id="ver"></span>, without the community apps and the browser preview installed on it, using the licence each package states. Closed parts were compared by name with Jolla's public GitHub repositories on <span id="date"></span>.</p>
+<p><strong>Within a part, every package counts the same</strong>, whatever its size or amount of code. Translation packs, empty packages and package groups are left out.</p>
+<p><strong>A rough guide.</strong> How the system is split into parts is also a choice, so don't read the scores as an exact measurement.</p>
+<p><strong>One correction by hand.</strong> The phone maker's driver packages are mostly labelled open, but that covers the packaging, not most of what's inside. The scores count that whole part as closed. The plain package count keeps the labels. It isn't in the big number at all.</p>
+<p><strong>Labelled open, but the source page is missing.</strong> At least three source projects that packages here point to gave a 404 error: sailfish-components-filemanager, declarative-transferengine and sailfish-minui. Those packages still count as open, because the licence says so.</p>
+<p><strong>Silica is really mixed.</strong> Its licence file puts the QML code under BSD, but the package is labelled proprietary and has no public repository. This page goes by the label, so it counts as closed. Counting it as half open would add <span id="sil"></span> to the big number.</p>
+<p><strong>Only what's on the phone.</strong> Jolla's servers, the developer tools (SDK) and optional packages that weren't installed, such as Hunspell word correction, aren't counted. Sailfish OS 5.2.0.23 came out on 18 December 2026 and isn't covered yet.</p>
+<p><strong>Check it yourself.</strong> <a href="components.json">components.json</a> has all the data, with the licence label of every package.</p>
 <p><strong>Not official.</strong> This page isn't made or checked by Jolla. Licences can change with any release.</p></div></div></footer>
 <script type="application/json" id="data">/*DATA*/</script>
 <script>{
 const D=JSON.parse(document.getElementById('data').textContent),C=D.components,$=i=>document.getElementById(i),K='sfos-open-importance'
 const L={UI:'what you see',Apps:'what you use',Services:'what helps',Middleware:'the engine',Hardware:'the phone',Base:'plain Linux'},top3=['UI','Apps','Services']
 const e=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';')
+const M={5:"The phone wouldn't work, or wouldn't be Sailfish, without it",4:'Most people rely on it every day, even if they don\'t notice',3:'Useful to many people, or rarely needed but important when it is',2:'Nice to have',1:'Few people would miss it'}
+const md=s=>e(s).replace(/\[([^\]]+)\]\((https:[^)\s]+)\)/g,'<a href="$2">$1</a>')
 let I={};try{I=JSON.parse(localStorage.getItem(K))||{}}catch{}
 const w=c=>I[c.id]>=1&&I[c.id]<=5?+I[c.id]:c.importance
-const avg=a=>Math.round(a.reduce((s,c)=>s+c.open*w(c),0)/a.reduce((s,c)=>s+w(c),0))
+const avg=a=>Math.round(a.reduce((s,c)=>s+100*c.share*w(c),0)/a.reduce((s,c)=>s+w(c),0))
 const word=c=>c.open===100?'Open':c.open===0?'Closed':c.open+'% open'
 function scores(){
  $('vis').textContent=avg(C.filter(c=>top3.includes(c.layer)))+'%';$('all').textContent=avg(C)+'%'
+ const P=a=>[a.reduce((s,c)=>s+c.share*w(c),0),a.reduce((s,c)=>s+w(c),0)],pt=a=>{const [g,m]=P(a);return `${g.toFixed(1)} of ${m} points, or <strong>${avg(a)}%</strong>`}
+ $('sum').innerHTML=`UI, apps and services together earn ${pt(C.filter(c=>top3.includes(c.layer)))}. The whole system earns ${pt(C)}.`
+ $('scale').innerHTML=[5,4,3,2,1].map(n=>`<tr><th>${n}</th><td>${M[n]}</td><td class="dim">${C.filter(c=>w(c)===n).map(c=>e(c.name)).join(', ')||'None'}</td></tr>`).join('')
  $('map').innerHTML=Object.keys(L).map(l=>`<div class="lay"><span>${l}<small>${L[l]}</small></span><div class="blocks">${C.filter(c=>c.layer===l).sort((a,b)=>w(b)-w(a)).map(c=>`<a href="#${c.id}" style="--w:${w(c)};--o:${c.open}%" title="${word(c)}">${e(c.name)}</a>`).join('')}</div></div>`).join('')
 }
 function list(){
  const q=$('q').value.trim().toLowerCase(),f=$('f').value,s=$('s').value,ls=Object.keys(L)
- const r=C.filter(c=>(!q||[c.name,c.what,c.replacement,...c.closed].join(' ').toLowerCase().includes(q))&&(!f||(f==='open'?c.open===100:f==='shut'?c.open<100:c.open<100&&c.swap==='hard')))
+ const r=C.filter(c=>(!q||[c.name,c.what,c.replacement,...c.closed,...c.mixed,...c.opened].join(' ').toLowerCase().includes(q))&&(!f||(f==='open'?c.open===100:f==='shut'?c.open<100:c.open<50&&c.swap==='hard')))
  r.sort((a,b)=>s==='name'?a.name.localeCompare(b.name):s==='layer'?ls.indexOf(a.layer)-ls.indexOf(b.layer)||w(b)-w(a):(100-b.open)*w(b)-(100-a.open)*w(a)||w(b)-w(a))
  $('n').textContent=r.length?`${r.length} of ${C.length} parts`:'Nothing matches. Try another word or show all parts.'
  $('list').innerHTML=r.map(c=>`<section class="row" id="${c.id}"><div><h3>${e(c.name)}</h3><p>${e(c.what)}</p><span class="dim">${c.layer}, ${c.packages} package${c.packages>1?'s':''}</span></div>
-<div class="side"><strong>${word(c)}</strong><div class="meter" style="--o:${c.open}%"></div>${c.open<100&&c.swap?`<p><strong>${{easy:'Easy',medium:'Some work',hard:'Hard'}[c.swap]} to replace.</strong> ${e(c.replacement||'')}</p>`:''}
-<p>${c.repos.map(r=>`<a href="${e(r.url)}">${e(r.name)}</a> <span class="dim">(updated ${e(r.updated)})</span>`).concat(c.docs?`<a href="${e(c.docs)}">Documentation</a>`:[]).join('<br>')||'<span class="dim">No public source or documentation known</span>'}</p>
-${c.closed.length?`<details><summary>${c.closed.length} closed package${c.closed.length>1?'s':''}</summary><code>${c.closed.map(e).join(', ')}</code></details>`:''}</div>
+<div class="side"><strong>${word(c)}</strong><div class="meter" style="--o:${c.open}%"></div>${c.open<100&&c.swap?`<p><strong>${{easy:'Easy',medium:'Some work',hard:'Hard'}[c.swap]} to replace.</strong> ${md(c.replacement||'')}</p>`:''}
+<p>${c.repos.map(r=>`<a href="${e(r.url)}">${e(r.name)}</a> <span class="dim">(updated ${e(r.updated)})</span>`).concat(c.docs?`<a href="${e(c.docs)}">Documentation</a>`:[]).join('<br>')||'<span class="dim">No source or documentation linked</span>'}</p>
+${c.closed.length?`<details><summary>${c.closed.length} closed package${c.closed.length>1?'s':''}</summary><code>${c.closed.map(e).join(', ')}</code></details>`:''}${c.mixed.length?`<details><summary>${c.mixed.length} partly open package${c.mixed.length>1?'s':''}</summary><code>${c.mixed.map(e).join(', ')}</code></details>`:''}${c.opened.length?`<details><summary>${c.opened.length} open package${c.opened.length>1?'s':''}</summary><code>${c.opened.map(e).join(', ')}</code></details>`:''}</div>
 <div><label>Importance<select id="i-${c.id}" data-id="${c.id}">${[5,4,3,2,1].map(n=>`<option ${n===w(c)?'selected':''}>${n}</option>`).join('')}</select></label></div></section>`).join('')
 }
 const save=()=>{try{localStorage.setItem(K,JSON.stringify(I))}catch{}}
-$('list').addEventListener('change',v=>{const t=v.target;if(!t.dataset.id)return;I[t.dataset.id]=+t.value;save();scores()})
+$('list').addEventListener('change',v=>{const t=v.target;if(!t.dataset.id)return;I[t.dataset.id]=+t.value;save();scores();list();$(t.id)?.focus()})
 $('reset').addEventListener('click',()=>{I={};save();scores();list()})
 for(const i of ['q','f','s'])$(i).addEventListener('input',list)
 $('map').addEventListener('click',v=>{const a=v.target.closest('a');if(a&&!$(a.hash.slice(1))){$('q').value='';$('f').value='';list()}})
-$('pk').textContent=D.scores.packages+'%';$('pkt').textContent=`of all ${D.counts.packages} packages: ${D.counts.packages-D.counts.closed} open, ${D.counts.closed} closed, going by their own licence labels`
+$('pk').textContent=D.scores.packages+'%';$('pkt').textContent=`of all ${D.counts.packages} packages: ${D.counts.packages-D.counts.closed-D.counts.mixed} open, ${D.counts.mixed} mixed, ${D.counts.closed} closed, going by their own licence labels`
 const shut=C.filter(c=>c.open<100&&c.swap),ez=shut.filter(c=>c.swap==='easy');$('easy').textContent=`${ez.length} of ${shut.length}`;$('easyt').textContent='parts that aren\'t fully open look easy to replace'
+{const t=C.filter(c=>top3.includes(c.layer)),m=t.reduce((s,c)=>s+c.importance,0);$('sil').textContent='about '+Math.round(250/m)+' percentage points'}
 $('ver').textContent=D.version;$('date').textContent=D.checked
 scores();list();if(location.hash.length>1)$(location.hash.slice(1))?.scrollIntoView()
 }</script></body></html>
