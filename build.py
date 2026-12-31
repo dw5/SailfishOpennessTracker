@@ -41,7 +41,7 @@ C = [
  ("weather", "Weather app", "Apps", "The forecast. Public since September 2025.", 1, "", "", ["sailfish-weather"], None, r"sailfish-weather|sailfish-components-weather"),
  ("office", "Documents app", "Apps", "Opens PDF and office files.", 2, "", "", ["sailfish-office"], None, r"sailfish-office|calligra|poppler|libkf5archive"),
  ("browser", "Browser", "Apps", "The web browser and its engine, based on Firefox.", 4, "", "", ["sailfish-browser"], A+"Browser/", r"sailfish-browser|xulrunner|qtmozembed|embedlite|sailfish-components-webview|mapplauncherd-booster-browser|nspr|nss"),
- ("tools", "Files, terminal and utilities", "Apps", "File manager parts, the terminal and system tools.", 2, "easy", "Only the archive helper is closed", ["sailfish-utilities"], None, r"fingerterm|sailfish-utilities|sailfish-archive|nemo-qml-plugin-filemanager|sailfish-components-filemanager|screenrecorder|qr-filter|zxing"),
+ ("tools", "Files, terminal and utilities", "Apps", "File manager parts, the terminal and system tools.", 2, "easy", "Only the archive helper is closed", ["sailfish-utilities"], None, r"fingerterm|sailfish-utilities|sailfish-archive|nemo-qml-plugin-filemanager|sailfish-components-filemanager|qr-filter|zxing"),
 
  ("store", "Jolla Store", "Services", "Jolla's app store and its preinstalled files.", 2, "easy", "Storeman and Chum already do this", [], None, r"store-client|sailfish-installationhandler"),
  ("update", "System updates", "Services", "Offers and installs new versions of the system.", 4, "medium", "The open command line tools under it can update too", [], None, r"os-update-service|sailfish-upgrade|ssu-vendor"),
@@ -66,7 +66,7 @@ C = [
  ("maliit", "Keyboard engine (Maliit)", "Middleware", "Connects the on-screen keyboard to the apps.", 3, "", "", ["maliit-framework"], None, r"maliit"),
 
  ("hybris", "Android driver bridge", "Hardware", "Lets Linux use the phone's Android drivers.", 5, "", "", ["libhybris", "libgbinder"], D+"Architecture/", r"hybris|gbinder|binder-utils|hwcomposer"),
- ("kernel", "Kernel and phone setup", "Hardware", "The Linux kernel and the settings for this phone model.", 5, "", "", ["droid-hal-device"], D+"Architecture/", r"droid-hal(?!.*vbmeta)|droid-config"),
+ ("kernel", "Kernel and phone setup", "Hardware", "The Linux kernel and the settings for this phone model. The kernel is GPL, but its source for the 2026 Jolla Phone wasn't on Jolla's GitHub when checked. Jolla gives it on request.", 5, "", "", ["droid-hal-device"], D+"Architecture/", r"droid-hal(?!.*vbmeta)|droid-config"),
  ("drivers", "Phone maker's drivers", "Hardware", "Files from the chip and phone makers. The package says it's open, but the drivers inside are not. Nearly every phone has this problem.", 5, "hard", "Only on phones with open drivers, such as the PinePhone", [], None, r"droid-system|vbmeta|platform-images"),
  ("factory", "Factory test app", "Hardware", "Checks the hardware.", 1, "easy", "Not needed to use the phone", [], None, r"^csd|sailfish-aml"),
 
@@ -77,7 +77,8 @@ FORCE = {"drivers": 0.0}  # The licence label is about the packaging, not the dr
 
 def main(tsv, repofile):
     repos = json.load(open(repofile))
-    rows = [r for r in csv.reader(open(tsv), delimiter="\t") if not re.match(SKIP, r[0])]
+    rows = [r for r in csv.reader(open(tsv), delimiter="\t") if not re.match(SKIP, r[0])
+            and not r[1].endswith(".bso") and "next153" not in r[0]]  # community builds and a browser preview
     parts = {c[0]: [] for c in C}
     for name, version, size, licence, url in rows:
         cid = next(c[0] for c in C if re.search(c[9], name))

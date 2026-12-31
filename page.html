@@ -1,7 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>How open is Sailfish</title>
-<meta name="claude:search" content="An openness tracker for Sailfish OS. A layered map shows 49 parts of the phone system coloured by how much of each is open source and ordered by importance, with a score you can recalculate by changing the importance. Below is a searchable list with what each part does, its closed packages, source links, documentation and possible replacements.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700;800&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0a1d26);--ink:light-dark(#0b2430,#e8f3f5);--dim:light-dark(#48606b,#a3bcc5);--line:light-dark(#d3dee2,#24414e);--open:#7fdcd6;--shut:#ff9a7d;--on:#0b2430;--sea:#0b3142;--field:light-dark(#fff,#0f2935)}
@@ -23,6 +22,8 @@ p{margin:0 0 12px;max-width:68ch}a{color:inherit;text-underline-offset:3px}
 .blocks a{flex:var(--w) 1 calc(var(--w)*30px + 40px);min-height:44px;padding:6px 9px;border-radius:5px;color:var(--on);text-decoration:none;font-size:13px;line-height:1.2;font-weight:500;display:flex;align-items:center;background:linear-gradient(90deg,var(--open) var(--o),var(--shut) var(--o))}
 .blocks a:hover{outline:2px solid #fff}:focus-visible{outline:3px solid light-dark(#0b6f86,#7fdcd6);outline-offset:2px}.sea :focus-visible{outline-color:#fff}
 .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-bottom:36px}.facts b{display:block;font-size:40px;line-height:1.1;font-weight:800}
+.why{margin-bottom:44px}.why ul{list-style:none;padding:0;margin:22px 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 32px}.why li{border-top:4px solid var(--shut);padding-top:10px}.why li p{margin:4px 0 0}
+table{width:100%;border-collapse:collapse;margin:18px 0}th,td{text-align:left;padding:9px 12px 9px 0;border-top:1px solid var(--line);vertical-align:top}thead th{border:0}tbody th{font-weight:500}td i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:7px;border:1px solid light-dark(#0b243055,transparent)}.o{background:var(--open)}.c{background:var(--shut)}
 .bar{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 6px}
 input,select,button{font:16px Figtree,system-ui,sans-serif;color:var(--ink);background:var(--field);border:1px solid var(--dim);border-radius:7px;min-height:44px;padding:0 12px}
 #q{flex:1 1 220px}button{cursor:pointer;font-weight:500}
@@ -33,7 +34,7 @@ input,select,button{font:16px Figtree,system-ui,sans-serif;color:var(--ink);back
 .row label{font-size:14px;color:var(--dim)}.row select{width:100%;margin-top:4px}
 details{font-size:14px}summary{cursor:pointer;padding:6px 0}details code{font-size:13px;overflow-wrap:anywhere}
 .notes{columns:2 320px;column-gap:48px}.notes p{break-inside:avoid}
-@media(max-width:760px){.top,.facts{grid-template-columns:minmax(0,1fr)}.facts{gap:14px}.lay{grid-template-columns:minmax(0,1fr)}.lay>span small{display:inline;margin-left:6px}.row{grid-template-columns:minmax(0,1fr)}.row select{width:auto;margin:0 0 0 8px}}
+@media(max-width:760px){.top,.facts,.why ul{grid-template-columns:minmax(0,1fr)}.facts{gap:14px}.lay{grid-template-columns:minmax(0,1fr)}.lay>span small{display:inline;margin-left:6px}.row{grid-template-columns:minmax(0,1fr)}.row select{width:auto;margin:0 0 0 8px}}
 </style></head><body>
 <header class="band sea"><div class="in">
 <div class="top"><div><h1>Sailfish is open underneath and mostly closed where you touch it</h1>
@@ -43,6 +44,23 @@ details{font-size:14px}summary{cursor:pointer;padding:6px 0}details code{font-si
 <div id="map"></div></div></header>
 <main class="band"><div class="in">
 <div class="facts"><div><b id="all"></b>of the whole system, by importance</div><div><b id="pk"></b><span id="pkt"></span></div><div><b id="easy"></b><span id="easyt"></span></div></div>
+<section class="why" id="why"><h2>Why it matters</h2>
+<p>If a part is open, anyone can fix it, change it and share the result. If it's closed, people can ask for a change, but only Jolla can make it part of the system.</p>
+<p>Android shows the difference. Its open source version, AOSP, includes the parts you see and touch. That's what lets others build whole systems from it:</p>
+<p><strong><a href="https://grapheneos.org/features">GrapheneOS</a></strong> adds privacy controls, such as switches that block an app's network or sensor access. <strong><a href="https://lineageos.org/">LineageOS</a></strong> gives phones from more than 20 makers a longer life. Nobody can publish a full system like that from Sailfish without Jolla's permission, because the home screen and Silica are closed.</p>
+<table><thead><tr><th>Part</th><th>Android (AOSP)</th><th>Sailfish OS</th></tr></thead><tbody>
+<tr><th>Home screen</th><td><i class="o"></i>Open</td><td><i class="c"></i>Closed</td></tr>
+<tr><th>UI toolkit</th><td><i class="o"></i>Open</td><td><i class="c"></i>Closed</td></tr>
+<tr><th>Settings</th><td><i class="o"></i>Open</td><td><i class="c"></i>Closed</td></tr>
+<tr><th>Main app store</th><td><i class="c"></i>Closed (Google Play)</td><td><i class="c"></i>Closed (Jolla Store)</td></tr>
+<tr><th>Phone maker's drivers</th><td><i class="c"></i>Mostly closed</td><td><i class="c"></i>Mostly closed</td></tr>
+<tr><th>How the open parts are made</th><td>In private, <a href="https://source.android.com/">published twice a year</a></td><td>In public, on <a href="https://github.com/sailfishos">GitHub</a></td></tr></tbody></table>
+<h3>What that looks like on a phone</h3><p>Three examples from Sailfish OS 5.2. People can want different things here, and open code lets them have it.</p>
+<ul><li><h3>Closing apps by swiping</h3><p>A swipe down from a top corner closes the app, which is easy to do by accident in a game. The Gestures settings have no switch to turn it off.</p></li>
+<li><h3>Searching for an app</h3><p>The app grid has no search. <a href="https://forum.sailfishos.org/t/feature-request-app-search-bar/29838">People asked for it</a>, and someone made <a href="https://forum.sailfishos.org/t/patchmanager-patch-app-list-and-search/32582">an unofficial patch</a>.</p></li>
+<li><h3>Recording the screen</h3><p>Android has had <a href="https://www.androidcentral.com/how-use-screen-recorder-android-11">a built-in recorder</a> since Android 11 in 2020. On Sailfish you need <a href="https://github.com/coderus/screenrecorder">a community app</a>.</p></li></ul>
+<p>Patches like that work because parts of the home screen can be read and edited on the phone, even though the licence is closed. A system update can break them.</p>
+<p>Open code isn't enough by itself. Someone still has to do the work, and it doesn't make a system private or pleasant on its own. It means that nobody has to wait for one company.</p></section>
 <h2>Every part</h2><p>Importance is an opinion, from 1 (optional) to 5 (it wouldn't be Sailfish without it). Change it and the scores follow. Your changes stay in this browser.</p>
 <div class="bar"><input id="q" type="search" placeholder="Search parts and packages" aria-label="Search parts and packages">
 <select id="f" aria-label="Show"><option value="">All parts</option><option value="shut">Not fully open</option><option value="open">Fully open</option><option value="hard">Closed and hard to replace</option></select>
@@ -50,7 +68,7 @@ details{font-size:14px}summary{cursor:pointer;padding:6px 0}details code{font-si
 <button id="reset" type="button">Reset importance</button></div>
 <p class="dim" id="n" aria-live="polite"></p><div id="list"></div></div></main>
 <footer class="band sea"><div class="in"><h2>How this was measured</h2><div class="notes" id="notes">
-<p><strong>Source.</strong> The package list of a Jolla Phone (2026) with Sailfish OS <span id="ver"></span>, using the licence each package states. Checked against Jolla's public GitHub repositories on <span id="date"></span>.</p>
+<p><strong>Source.</strong> The package list of a Jolla Phone (2026) with Sailfish OS <span id="ver"></span>, without the community apps installed on it, using the licence each package states. Checked against Jolla's public GitHub repositories on <span id="date"></span>.</p>
 <p><strong>Openness of a part</strong> is the share of its packages that are open, by count, not by size or amount of code. Translation packs, empty packages and package groups are left out.</p>
 <p><strong>The scores</strong> are averages weighted by importance. How the system is split into parts is also a choice, so read them as a rough guide, not an exact measurement.</p>
 <p><strong>One correction by hand.</strong> The phone maker's driver package says it's open, but that covers the packaging, not the drivers inside. It counts as closed here.</p>

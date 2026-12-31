@@ -9,7 +9,7 @@
   "packages": 77
  },
  "counts": {
-  "packages": 853,
+  "packages": 844,
   "closed": 197
  },
  "components": [
@@ -514,7 +514,7 @@
    "what": "The web browser and its engine, based on Firefox.",
    "importance": 4,
    "open": 100,
-   "packages": 27,
+   "packages": 20,
    "closed": [],
    "swap": null,
    "replacement": null,
@@ -533,8 +533,8 @@
    "layer": "Apps",
    "what": "File manager parts, the terminal and system tools.",
    "importance": 2,
-   "open": 88,
-   "packages": 8,
+   "open": 86,
+   "packages": 7,
    "closed": [
     "sailfish-archive"
    ],
@@ -1057,7 +1057,7 @@
    "id": "kernel",
    "name": "Kernel and phone setup",
    "layer": "Hardware",
-   "what": "The Linux kernel and the settings for this phone model.",
+   "what": "The Linux kernel and the settings for this phone model. The kernel is GPL, but its source for the 2026 Jolla Phone wasn't on Jolla's GitHub when checked. Jolla gives it on request.",
    "importance": 5,
    "open": 100,
    "packages": 13,
@@ -1116,7 +1116,7 @@
    "what": "The same system libraries and tools as on other Linux systems.",
    "importance": 5,
    "open": 100,
-   "packages": 212,
+   "packages": 211,
    "closed": [],
    "swap": null,
    "replacement": null,
