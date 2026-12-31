@@ -81,8 +81,9 @@ details{font-size:14px}summary{cursor:pointer;padding:6px 0}details code{font-si
 <p><strong>1. How open is each part?</strong> That's the share of its packages whose licence label is open. Gallery has 7 packages and 3 are open, so it's 43% open. A package labelled both proprietary and BSD counts as half. This comes from the package list, not from opinion, but a label can't show everything inside a package.</p>
 <p><strong>2. How important is it?</strong> Each part gets 1 to 5. This is an opinion, based on one question: how much would losing it affect using the phone, staying safe or keeping it working?</p>
 <table><thead><tr><th>Importance</th><th>Meaning</th><th>Parts</th></tr></thead><tbody id="scale"></tbody></table>
-<p><strong>3. Put together.</strong> A part's importance is the number of points it can earn, and it earns them by being open. Android app support can earn 3 points and gets very little. The browser can earn 4 and gets all 4. The Calculator can only earn 1, so being closed hardly matters.</p>
+<p><strong>3. Put together.</strong> A part's importance is the number of points it can earn, and it earns them by being open. Android app support can earn 4 points and gets very little. The browser can earn 4 and gets all 4. The Calculator can only earn 1, so being closed hardly matters.</p>
 <p id="sum"></p>
+<p id="same"></p>
 <p><strong>Easy or hard to replace</strong> is a separate opinion and doesn't change the score. Easy: something open already does it, or only a small bit is closed. Some work: it could be built on parts that are already open. Hard: it's big, or there's no good alternative yet.</p></section>
 <h2>Every part</h2><p>These are the parts installed on one Jolla Phone (2026). Other phones can differ a little. Don't agree with an importance? Change it, and the scores follow. Your changes stay in this browser.</p>
 <div class="bar"><input id="q" type="search" placeholder="Search parts and packages" aria-label="Search parts and packages">
@@ -115,6 +116,8 @@ function scores(){
  $('vis').textContent=avg(C.filter(c=>top3.includes(c.layer)))+'%';$('all').textContent=avg(C)+'%'
  const P=a=>[a.reduce((s,c)=>s+c.share*w(c),0),a.reduce((s,c)=>s+w(c),0)],pt=a=>{const [g,m]=P(a);return `${g.toFixed(1)} of ${m} points, or <strong>${avg(a)}%</strong>`}
  $('sum').innerHTML=`UI, apps and services together earn ${pt(C.filter(c=>top3.includes(c.layer)))}. The whole system earns ${pt(C)}.`
+ const eq=a=>Math.round(100*a.reduce((s,c)=>s+c.share,0)/a.length)+'%'
+ $('same').innerHTML=`<strong>Does the opinion part decide the result?</strong> Not much. If every part counted the same, the scores would be ${eq(C.filter(c=>top3.includes(c.layer)))} and ${eq(C)}.`
  $('scale').innerHTML=[5,4,3,2,1].map(n=>`<tr><th>${n}</th><td>${M[n]}</td><td class="dim">${C.filter(c=>w(c)===n).map(c=>e(c.name)).join(', ')||'None'}</td></tr>`).join('')
  $('map').innerHTML=Object.keys(L).map(l=>`<div class="lay"><span>${l}<small>${L[l]}</small></span><div class="blocks">${C.filter(c=>c.layer===l).sort((a,b)=>w(b)-w(a)).map(c=>`<a href="#${c.id}" style="--w:${w(c)};--o:${c.open}%" title="${word(c)}">${e(c.name)}</a>`).join('')}</div></div>`).join('')
 }
