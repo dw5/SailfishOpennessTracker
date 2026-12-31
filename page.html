@@ -3,8 +3,9 @@
 <title>How open is Sailfish</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700;800&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0a1d26);--ink:light-dark(#0b2430,#e8f3f5);--dim:light-dark(#48606b,#a3bcc5);--line:light-dark(#d3dee2,#24414e);--open:#7fdcd6;--shut:#ff9a7d;--on:#0b2430;--sea:#0b3142;--field:light-dark(#fff,#0f2935)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light dark;--bg:#fff;--ink:#0b2430;--dim:#48606b;--line:#d3dee2;--open:#7fdcd6;--shut:#ff9a7d;--on:#0b2430;--sea:#0b3142;--field:#fff;--focus:#0b6f86;--edge:#0b243055}
+/* No light-dark() here: the browser in Sailfish OS 5.2 (Gecko 115) doesn't know it. */
+@media(prefers-color-scheme:dark){:root{--bg:#0a1d26;--ink:#e8f3f5;--dim:#a3bcc5;--line:#24414e;--field:#0f2935;--focus:#7fdcd6;--edge:transparent}}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
 .band{padding:clamp(24px,3.5vw,52px) max(4vw,16px)}.in{max-width:1240px;margin:auto}
@@ -20,10 +21,10 @@ p{margin:0 0 12px;max-width:68ch}a{color:inherit;text-underline-offset:3px}
 .lay>span{padding-top:8px;font-weight:700;font-size:14px}.lay>span small{display:block;font-weight:400;font-size:13px;opacity:.85}
 .blocks{display:flex;flex-wrap:wrap;gap:4px}
 .blocks a{flex:var(--w) 1 calc(var(--w)*30px + 40px);min-height:44px;padding:6px 9px;border-radius:5px;color:var(--on);text-decoration:none;font-size:13px;line-height:1.2;font-weight:500;display:flex;align-items:center;background:linear-gradient(90deg,var(--open) var(--o),var(--shut) var(--o))}
-.blocks a:hover{outline:2px solid #fff}:focus-visible{outline:3px solid light-dark(#0b6f86,#7fdcd6);outline-offset:2px}.sea :focus-visible{outline-color:#fff}
+.blocks a:hover{outline:2px solid #fff}:focus-visible{outline:3px solid var(--focus);outline-offset:2px}.sea :focus-visible{outline-color:#fff}
 .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-bottom:36px}.facts b{display:block;font-size:40px;line-height:1.1;font-weight:800}
 .why{margin-bottom:44px}.why ul{list-style:none;padding:0;margin:22px 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 32px}.why li{border-top:4px solid var(--shut);padding-top:10px}.why li p{margin:4px 0 0}
-table{width:100%;border-collapse:collapse;margin:18px 0}th,td{text-align:left;padding:9px 12px 9px 0;border-top:1px solid var(--line);vertical-align:top}thead th{border:0}tbody th{font-weight:500}td i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:7px;border:1px solid light-dark(#0b243055,transparent)}.o{background:var(--open)}.c{background:var(--shut)}
+table{width:100%;border-collapse:collapse;margin:18px 0}th,td{text-align:left;padding:9px 12px 9px 0;border-top:1px solid var(--line);vertical-align:top}thead th{border:0}tbody th{font-weight:500}td i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:7px;border:1px solid var(--edge)}.o{background:var(--open)}.c{background:var(--shut)}
 .hl{background:var(--shut);color:var(--on);border-radius:8px;padding:18px 20px 8px;margin:16px 0 20px;max-width:760px}.hl strong{font-size:20px;line-height:1.25}.hl table{margin:8px 0 12px;font-size:15px}.hl th{width:90px}.hl th,.hl td{border-color:#0b243040;overflow-wrap:anywhere;padding-block:6px}.hl code{overflow-wrap:anywhere;font-size:14px}
 .bar{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 6px}
 input,select,button{font:16px Figtree,system-ui,sans-serif;color:var(--ink);background:var(--field);border:1px solid var(--dim);border-radius:7px;min-height:44px;padding:0 12px}
@@ -31,7 +32,7 @@ input,select,button{font:16px Figtree,system-ui,sans-serif;color:var(--ink);back
 .row{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1.25fr) 128px;gap:8px 32px;padding:18px 0;border-top:1px solid var(--line);scroll-margin-top:12px}
 .row:target h3{text-decoration:underline 3px var(--shut);text-underline-offset:4px}
 .row p{margin:4px 0 6px}.row .side{font-size:15px}.dim{color:var(--dim);font-size:14px}
-.meter{height:10px;border-radius:5px;background:linear-gradient(90deg,var(--open) var(--o),var(--shut) var(--o));margin:6px 0 8px;border:1px solid light-dark(#0b243055,transparent)}
+.meter{height:10px;border-radius:5px;background:linear-gradient(90deg,var(--open) var(--o),var(--shut) var(--o));margin:6px 0 8px;border:1px solid var(--edge)}
 .row label{font-size:14px;color:var(--dim)}.row select{width:100%;margin-top:4px}
 details{font-size:14px}summary{cursor:pointer;padding:6px 0}details code{font-size:13px;overflow-wrap:anywhere}
 .notes{columns:2 320px;column-gap:48px}.notes p{break-inside:avoid}
@@ -63,10 +64,10 @@ details{font-size:14px}summary{cursor:pointer;padding:6px 0}details code{font-si
 <li><h3>Recording the screen</h3><p>Android has had <a href="https://www.androidcentral.com/how-use-screen-recorder-android-11">a built-in recorder</a> since Android 11 in 2020. On Sailfish you need <a href="https://forum.sailfishos.org/t/coderus-screenrecorder-fork/34715">a community app</a>.</p></li></ul>
 <h3>Why not just use patches?</h3>
 <p>Because the home screen is closed, people share changes as unofficial patches. You have to trust whoever made them, and an update can break them. Many are old, too: of the 279 patches for all parts of the system in <a href="https://coderus.openrepos.net/pm2/projects/">Patchmanager's catalogue</a>, 135 don't list any Sailfish 5 version, and 124 of those haven't been updated since before 2024 (checked 31 December 2026). Some may still work, but you have to try.</p>
-<p>If the home screen were open, the same work could be offered to Jolla, reviewed, and built in with a switch in Settings. That already works where the code is open. In Jolla's <a href="https://github.com/sailfishos/sailfish-settings-labs">Settings Labs</a>, started in October 2026, Jolla has accepted two settings pages from a community developer: <a href="https://github.com/sailfishos/sailfish-settings-labs/pull/2">quick app switching</a> and <a href="https://github.com/sailfishos/sailfish-settings-labs/pull/3">adjustable swipe edges</a>. Both could already be changed, but <a href="https://forum.sailfishos.org/t/quick-app-switch-gesture-finally-works-in-4-0-1-please-enable-it/4819">only with hidden settings</a>. The new pages aren't in Sailfish OS 5.2.0.22.</p>
+<p>If the home screen were open, the same work could be offered to Jolla, reviewed, and built in with a switch in Settings. That already works where the code is open. In Jolla's <a href="https://github.com/sailfishos/sailfish-settings-labs">Settings Labs</a>, started in October 2026, Jolla has accepted two settings pages from a community developer: <a href="https://github.com/sailfishos/sailfish-settings-labs/pull/2">quick app switching</a> and <a href="https://github.com/sailfishos/sailfish-settings-labs/pull/3">adjustable swipe edges</a>. Both could already be changed, but not in the standard Settings app: you needed typed commands (<a href="https://forum.sailfishos.org/t/quick-app-switch-gesture-finally-works-in-4-0-1-please-enable-it/4819">switching</a>, <a href="https://docs.sailfishos.org/Reference/Sailfish_OS_Tips_and_Tricks/#easing-edge-swipe">edges</a>) or <a href="https://sailfishos-chum.github.io/apps/peekfilter-button/">a community add-on</a>. The new pages aren't in Sailfish OS 5.2.0.22.</p>
 <h3 id="withdrawn">Public code can disappear again</h3>
 <p>In September and October 2023, people noticed that Jolla had put several closed parts on GitHub, now under the BSD licence, such as the <a href="https://forum.sailfishos.org/t/recently-released-repositories/16786/2">file manager</a>, <a href="https://forum.sailfishos.org/t/recently-released-repositories/16786/11">device encryption</a> and <a href="https://forum.sailfishos.org/t/recently-released-repositories/16786/16">device policy</a>. By 13 October <a href="https://forum.sailfishos.org/t/recently-released-repositories/16786/23">they were hidden again</a>. Jolla was in a court-supervised restructuring and <a href="https://forum.sailfishos.org/t/re-organisation-of-jolla-company/17133/17">said it wouldn't publish components meanwhile</a>. It didn't say why it hid the ones already published.</p>
-<p>Some have come back since, such as Weather and the Gallery and account components. In September 2025 Jolla also <a href="https://forum.sailfishos.org/t/open-sourcing-proceeding/24689">listed device encryption</a> for opening that autumn, but its old page still gave a 404 error on 31 December 2026. The file manager is missing too:</p>
+<p>Some have come back since, such as Weather and the Gallery and account components. In September 2025 Jolla also <a href="https://forum.sailfishos.org/t/open-sourcing-proceeding/24689">listed device encryption</a> for opening in the third quarter of 2025, but its old page still gave a 404 error on 31 December 2026. The file manager is missing too:</p>
 <div class="hl"><p><strong>The file manager is still labelled BSD in Sailfish OS 5.2.0.22, but its GitHub link is a 404.</strong></p>
 <table><tbody><tr><th>Package</th><td>sailfish-components-filemanager 0.2.27</td></tr><tr><th>Licence</th><td>BSD</td></tr><tr><th>Link</th><td><a href="https://github.com/sailfishos/sailfish-components-filemanager">github.com/sailfishos/sailfish-components-filemanager</a></td></tr><tr><th>Checked</th><td>31 December 2026: 404, page not found</td></tr><tr><th>Archive</th><td><a href="https://web.archive.org/web/20240308003759/https://github.com/sailfishos/sailfish-components-filemanager">Already a 404 on 8 March 2024</a></td></tr></tbody></table>
 <p>On a Sailfish phone, see it with <code>rpm -qi sailfish-components-filemanager</code></p></div>
@@ -81,7 +82,7 @@ details{font-size:14px}summary{cursor:pointer;padding:6px 0}details code{font-si
 <p><strong>1. How open is each part?</strong> That's the share of its packages whose licence label is open. Gallery has 7 packages and 3 are open, so it's 43% open. A package labelled both proprietary and BSD counts as half. This comes from the package list, not from opinion, but a label can't show everything inside a package.</p>
 <p><strong>2. How important is it?</strong> Each part gets 1 to 5. This is an opinion, based on one question: how much would losing it affect using the phone, staying safe or keeping it working?</p>
 <table><thead><tr><th>Importance</th><th>Meaning</th><th>Parts</th></tr></thead><tbody id="scale"></tbody></table>
-<p><strong>3. Put together.</strong> A part's importance is the number of points it can earn, and it earns them by being open. Android app support can earn 4 points and gets very little. The browser can earn 4 and gets all 4. The Calculator can only earn 1, so being closed hardly matters.</p>
+<p><strong>3. Put together.</strong> A part's importance is the number of points it can earn, and it earns them by being open. At the original values, Android app support can earn 4 points and gets very little. The browser can earn 4 and gets all 4. The Calculator can only earn 1, so being closed hardly matters.</p>
 <p id="sum"></p>
 <p id="same"></p>
 <p><strong>Easy or hard to replace</strong> is a separate opinion and doesn't change the score. Easy: something open already does it, or only a small bit is closed. Some work: it could be built on parts that are already open. Hard: it's big, or there's no good alternative yet.</p></section>
@@ -91,20 +92,20 @@ details{font-size:14px}summary{cursor:pointer;padding:6px 0}details code{font-si
 <select id="s" aria-label="Sort"><option value="gap">Biggest gaps first</option><option value="layer">By layer</option><option value="name">By name</option></select>
 <button id="reset" type="button">Reset importance</button></div>
 <p class="dim" id="n" aria-live="polite"></p><div id="list"></div></div></main>
-<footer class="band sea"><div class="in"><h2>Where the data comes from</h2><div class="notes" id="notes">
-<p><strong>Source.</strong> The package list of a Jolla Phone (2026) with Sailfish OS <span id="ver"></span>, without the community apps and the browser preview installed on it, using the licence each package states. On <span id="date"></span>, none of the closed packages was in the build files of Jolla's public GitHub repositories. 947 of the 970 repositories had one to read.</p>
+<footer class="band sea"><div class="in"><h2>Where the data comes from</h2><div class="notes" id="page-notes">
+<p><strong>Source.</strong> The package list of a Jolla Phone (2026) with Sailfish OS <span id="ver"></span>, without the community apps and the browser preview installed on it, using the licence each package states. On <span id="date"></span>, no public build file was found that makes any of the closed packages, in Jolla's public GitHub repositories. In the main account, 947 of 970 repositories had one to read. The second account, mer-hybris, and the newest releases were checked too, where they had one.</p>
 <p><strong>Within a part, every package counts the same</strong>, whatever its size or amount of code. Translation packs, empty packages and package groups are left out.</p>
 <p><strong>A rough guide.</strong> How the system is split into parts is also a choice, so don't read the scores as an exact measurement.</p>
 <p><strong>One correction by hand.</strong> The phone maker's driver packages are mostly labelled open, but that covers the packaging, not most of what's inside. The scores count that whole part as closed. The plain package count keeps the labels. It isn't in the big number at all.</p>
 <p><strong>Labelled open, but the source page is missing.</strong> At least three source projects that packages here point to gave a 404 error: sailfish-components-filemanager, declarative-transferengine and sailfish-minui. Those packages still count as open, because the licence says so.</p>
-<p><strong>Links to the source.</strong> Open packages link to the public project they're built from, where one was found. <span id="nolink"></span> open packages have no such page, mostly the phone model's own setup files.</p>
+<p><strong>Links to the source.</strong> Open packages link to the public project they're built from, where one was found. <span id="nolink"></span> open packages have no such page, mostly the phone model's own setup files. Those start from public templates, but this phone's version isn't public.</p>
 <p><strong>Silica is really mixed.</strong> Its licence file puts the QML code under BSD, but the package is labelled proprietary and has no public repository. This page goes by the label, so it counts as closed. Counting it as half open would add <span id="sil"></span> to the big number.</p>
 <p><strong>Only what's on the phone.</strong> Jolla's servers, the developer tools (SDK) and optional packages that weren't installed, such as Hunspell word correction, aren't counted. Sailfish OS 5.2.0.23 came out on 18 December 2026 and isn't covered yet.</p>
 <p><strong>Check it yourself.</strong> <a href="components.json">components.json</a> has all the data, with the licence label of every package.</p>
 <p><strong>Not official.</strong> This page isn't made or checked by Jolla. Licences can change with any release.</p></div></div></footer>
-<script type="application/json" id="data">/*DATA*/</script>
+<script type="application/json" id="page-data">/*DATA*/</script>
 <script>{
-const D=JSON.parse(document.getElementById('data').textContent),C=D.components,$=i=>document.getElementById(i),K='sfos-open-importance'
+const D=JSON.parse(document.getElementById('page-data').textContent),C=D.components,$=i=>document.getElementById(i),K='sfos-open-importance'
 const L={UI:'what you see',Apps:'what you use',Services:'what helps',Middleware:'the engine',Hardware:'the phone',Base:'plain Linux'},top3=['UI','Apps','Services']
 const e=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';')
 const M={5:"The phone wouldn't work, or wouldn't be Sailfish, without it",4:'Most people rely on it every day, even if they don\'t notice',3:'Useful to many people, or rarely needed but important when it is',2:'Nice to have',1:'Few people would miss it'}
@@ -119,9 +120,10 @@ function scores(){
  $('sum').innerHTML=`UI, apps and services together earn ${pt(C.filter(c=>top3.includes(c.layer)))}. The whole system earns ${pt(C)}.`
  const eq=a=>Math.round(100*a.reduce((s,c)=>s+c.share,0)/a.length)+'%'
  $('nolink').textContent=C.reduce((s,c)=>s+c.opened.filter(k=>!c.sources[k]).length,0)
- $('same').innerHTML=`<strong>Does the opinion part decide the result?</strong> Not much. If every part counted the same, the scores would be ${eq(C.filter(c=>top3.includes(c.layer)))} and ${eq(C)}.`
+ $('same').innerHTML=`<strong>Does the opinion part decide the result?</strong> Not much at the original values. If every part counted the same, the scores would be ${eq(C.filter(c=>top3.includes(c.layer)))} and ${eq(C)}. Extreme choices can still change them a lot.`
+ {const t=C.filter(c=>top3.includes(c.layer)),x=50*w(C.find(c=>c.id==='silica'))/t.reduce((s,c)=>s+w(c),0);$('sil').textContent=`about ${x<1?x.toFixed(1):Math.round(x)} percentage point${Math.round(x)===1&&x>=1?'':'s'}`}
  $('scale').innerHTML=[5,4,3,2,1].map(n=>`<tr><th>${n}</th><td>${M[n]}</td><td class="dim">${C.filter(c=>w(c)===n).map(c=>e(c.name)).join(', ')||'None'}</td></tr>`).join('')
- $('map').innerHTML=Object.keys(L).map(l=>`<div class="lay"><span>${l}<small>${L[l]}</small></span><div class="blocks">${C.filter(c=>c.layer===l).sort((a,b)=>w(b)-w(a)).map(c=>`<a href="#${c.id}" style="--w:${w(c)};--o:${c.open}%" title="${word(c)}">${e(c.name)}</a>`).join('')}</div></div>`).join('')
+ $('map').innerHTML=Object.keys(L).map(l=>`<div class="lay"><span>${l}<small>${L[l]}</small></span><div class="blocks">${C.filter(c=>c.layer===l).sort((a,b)=>w(b)-w(a)).map(c=>`<a href="#${c.id}" style="--w:${w(c)};--o:${c.open}%" title="${word(c)}" aria-label="${e(c.name)}: ${word(c)}">${e(c.name)}</a>`).join('')}</div></div>`).join('')
 }
 function list(){
  const q=$('q').value.trim().toLowerCase(),f=$('f').value,s=$('s').value,ls=Object.keys(L)
@@ -143,7 +145,6 @@ for(const i of ['q','f','s'])$(i).addEventListener('input',list)
 $('map').addEventListener('click',v=>{const a=v.target.closest('a');if(a&&!$(a.hash.slice(1))){$('q').value='';$('f').value='';list()}})
 $('pk').textContent=D.scores.packages+'%';$('pkt').textContent=`of all ${D.counts.packages} packages: ${D.counts.packages-D.counts.closed-D.counts.mixed} open, ${D.counts.mixed} mixed, ${D.counts.closed} closed, going by their own licence labels`
 const shut=C.filter(c=>c.open<100&&c.swap),ez=shut.filter(c=>c.swap==='easy');$('easy').textContent=`${ez.length} of ${shut.length}`;$('easyt').textContent='parts that aren\'t fully open look easy to replace'
-{const t=C.filter(c=>top3.includes(c.layer)),m=t.reduce((s,c)=>s+c.importance,0);$('sil').textContent='about '+Math.round(250/m)+' percentage points'}
 $('ver').textContent=D.version;$('date').textContent=D.checked
 scores();list();if(location.hash.length>1)$(location.hash.slice(1))?.scrollIntoView()
 }</script></body></html>

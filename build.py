@@ -30,10 +30,10 @@ C = [
  ("components", "Shared app parts", "UI", "File and contact pickers, time zone and phone widgets that several apps share.", 4, "medium", "Can be rewritten one by one", [], None, r"sailfish-components-(contacts|pickers|bluetooth|telephony|timezone|calendar|media|store|textlinking)"),
  ("keyboard", "On-screen keyboard", "UI", "Jolla's keyboard and its layouts. The packages are partly BSD and partly proprietary, with no public repository. The engine below it, Maliit, is open.", 5, "medium", "Maliit's own keyboard could be adapted", [], None, r"jolla-keyboard(?!-(hwr|settings-xt9))"),
  ("prediction", "Word prediction and handwriting", "UI", "Suggestions while typing (Nuance XT9) and handwriting input.", 2, "medium", "Presage and Hunspell for suggestions. Whisper lets you speak instead of type. Handwriting would need something else", [], None, r"jolla-xt9|jolla-handwriting|jolla-keyboard-(hwr|settings-xt9)"),
- ("themes", "Icons, sounds and ambiences", "UI", "Jolla's icons, ringtones and wallpapers.", 4, "easy", "Any free icon, sound and wallpaper set", [], None, r"sailfish-content|jolla-ambient|sailfish-preload"),
+ ("themes", "Icons, sounds and ambiences", "UI", "Jolla's icons, ringtones and wallpapers, and the default settings for some apps.", 4, "easy", "Any free icon, sound and wallpaper set, and a few new settings files", [], None, r"sailfish-content|jolla-ambient|sailfish-preload"),
  ("fonts", "Fonts", "UI", "The Sail Sans Pro font and others that come with it.", 4, "", "", ["sailfish-fonts"], None, r"sailfish-fonts|fontpackages"),
 
- ("phone", "Phone app", "Apps", "The dialer and call screens. The call service behind it is open.", 5, "medium", "A new dialer over the open voicecall service", [], A+"Apps_and_MW/Telephony/", r"voicecall-ui|obexd-calldata"),
+ ("phone", "Phone app", "Apps", "The dialer and call screens. The call service behind it is open.", 5, "medium", "A new dialer over the open voicecall service", [], A+"Apps_and_MW/Telephony/", r"voicecall-ui"),
  ("messages", "Messages app", "Apps", "SMS, MMS and chat.", 4, "medium", "A new app over the open Telepathy services", [], A+"Apps_and_MW/Messaging/", r"jolla-messages"),
  ("people", "People app", "Apps", "The address book. Its database is open.", 4, "medium", "A new app over the open contacts database", [], A+"Apps_and_MW/Contacts/", r"jolla-contacts"),
  ("email", "Email app", "Apps", "The mail screens. The mail engine is open.", 3, "easy", "[Posthoorn](https://github.com/readefries/sfos-posthoorn), an open mail app that uses the same accounts", [], A+"Apps_and_MW/Email/", r"jolla-email"),
@@ -59,7 +59,7 @@ C = [
  ("policy", "Device policy (MDM)", "Services", "Lets companies restrict a phone. It was public under BSD in October 2023, then hidden. Some settings also depend on it.", 1, "medium", "A new one could be written; most people never need it", [], None, r"sailfish-policy"),
  ("vault", "Backup app", "Services", "The screens for backup and restore. The engine, vault, is open.", 3, "medium", "A new front for the open engine", ["vault"], None, r"jolla-vault|^vault$"),
  ("aml", "Emergency call location", "Services", "Sends your location to the emergency services during an emergency call, where that's supported (AML).", 3, "medium", "A new one over the open phone and location services", [], None, r"sailfish-aml"),
- ("exchange", "Microsoft Exchange", "Services", "Mail, calendar and contacts from Exchange (ActiveSync).", 1, "hard", "Nothing open for the same servers. IMAP, CalDAV and CardDAV do the job if the server offers them", [], H+"Accounts_Setup/Setup_Exchange_Account/", r"sailfish-eas|sailfisheas|qmf-eas"),
+ ("exchange", "Microsoft Exchange", "Services", "Mail, calendar and contacts from Exchange (ActiveSync).", 1, "hard", "No open replacement that's ready for Sailfish. [Evolution's add-on](https://github.com/GNOME/evolution-activesync) speaks the same protocol, but would have to be adapted. IMAP, CalDAV and CardDAV do the job if the server offers them", [], H+"Accounts_Setup/Setup_Exchange_Account/", r"sailfish-eas|sailfisheas|qmf-eas"),
  ("accounts", "Accounts and sync", "Services", "Signing in to online services, and syncing calendars and contacts.", 3, "medium", "The closed parts are mostly sign-in screens", ["buteo-syncfw"], A+"Apps_and_MW/Accounts_and_SSO/", r"accounts|signon|jollasignon|buteo-sync|socialcache|sailfish-account|jolla-signon|libsailfishkeyprovider"),
  ("sharing", "Sharing between apps", "Services", "The Share menu and where it can send things. The engine is open, but Jolla's add-ons for Bluetooth, email and messages come from a separate closed project.", 2, "easy", "Small add-ons", ["transfer-engine"], None, r"transferengine|sailfishshare|sailfish-nfcshare|contentaction"),
  ("android", "Android app support", "Services", "Runs Android apps (AppSupport, with microG in place of Google services). Android and microG have a lot of open code, but nearly all the packages they come in are labelled proprietary, and this page goes by the label.", 4, "hard", "Waydroid is open, but people [report that it doesn't work](https://forum.sailfishos.org/t/waydroid-on-new-jolla-phone-2026/35883) on this phone yet", [], D+"Android_Compatibility/", r"appsupport|alien|apkd|libqapk|^lxc"),
@@ -83,7 +83,7 @@ C = [
  ("hybris", "Android driver bridge", "Hardware", "Lets Linux use the phone's Android drivers.", 5, "", "", ["libhybris", "libgbinder"], D+"Architecture/", r"hybris|gbinder|binder-utils|hwcomposer"),
  ("kernel", "Kernel and phone setup", "Hardware", "The Linux kernel and the settings for this phone model. The kernel is GPL, but its source for the 2026 Jolla Phone wasn't on Jolla's GitHub when checked. Jolla offers it on written request.", 5, "", "", ["droid-hal-device"], D+"Architecture/", r"droid-hal(?!.*vbmeta)|droid-config"),
  ("drivers", "Phone maker's drivers", "Hardware", "Files from the chip and phone makers. The package says it's open, but most of the drivers inside are not. That's normal for hardware made for Android: most custom ROMs and Droidian depend on such drivers too.", 5, "hard", "Only on phones with open drivers, such as the PinePhone, and even those need some closed firmware", [], None, r"droid-system|vbmeta|platform-images"),
- ("factory", "Factory test app", "Hardware", "Tests the screen, sensors and other hardware.", 1, "medium", "Could be rewritten; the phone works without it", [], H+"Test_Tool_CSD/", r"^csd"),
+ ("factory", "Factory test app", "Hardware", "Tests the screen, sensors and other hardware.", 1, "medium", "A new one over the open system services. The phone works without it", [], H+"Test_Tool_CSD/", r"^csd"),
 
  ("base", "Linux base system", "Base", "Everything else, mostly the same system libraries and tools as on other Linux systems: systemd, Wayland, disk tools, graphics and file format libraries.", 5, "", "", ["systemd", "glibc"], D+"Architecture/", r"."),
 ]
@@ -155,6 +155,8 @@ def main(tsv, repofile):
     s = lambda cs, w: round(sum(100 * c["share"] * w(c) for c in cs) / sum(w(c) for c in cs))
     sail = [c for c in out if c["layer"] in ("UI", "Apps", "Services")]
     assert not set(NOTES) - {p["name"] for p in every}
+    ids = re.findall(r'id="([\w-]+)"', open("page.html").read())
+    assert not set(ids) & set(parts), "a part and the page use the same id"
     data = dict(system="Sailfish OS", version="5.2.0.22", device="Jolla Phone (2026)", checked="2026-12-31",
                 scores=dict(weighted=s(out, lambda c: c["importance"]), visible=s(sail, lambda c: c["importance"]),
                             packages=round(100 * sum(p["open"] for p in every) / len(every))),
