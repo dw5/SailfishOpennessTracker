@@ -1,0 +1,1138 @@
+{
+ "system": "Sailfish OS",
+ "version": "5.2.0.22",
+ "device": "Jolla Phone (2026)",
+ "checked": "2026-12-31",
+ "scores": {
+  "weighted": 53,
+  "visible": 36,
+  "packages": 77
+ },
+ "counts": {
+  "packages": 853,
+  "closed": 197
+ },
+ "components": [
+  {
+   "id": "silica",
+   "name": "Silica UI toolkit",
+   "layer": "UI",
+   "what": "The buttons, pages, pulley menus and gestures that nearly every Sailfish app is made of.",
+   "importance": 5,
+   "open": 0,
+   "packages": 2,
+   "closed": [
+    "sailfish-silica-background-qt5",
+    "sailfishsilica-qt5"
+   ],
+   "swap": "hard",
+   "replacement": "Onyx, Kremnium and other rewrites have started, none complete",
+   "repos": [],
+   "docs": "https://docs.sailfishos.org/Reference/Core_Areas_and_APIs/Silica_Component_API/"
+  },
+  {
+   "id": "home",
+   "name": "Home screen and app grid",
+   "layer": "UI",
+   "what": "What you see after unlocking: home, Events, the top menu, app covers and the lock screen.",
+   "importance": 5,
+   "open": 0,
+   "packages": 8,
+   "closed": [
+    "ambienced",
+    "eventsview-extensions",
+    "lipstick-jolla-home-qt5",
+    "lipstick-jolla-home-qt5-components",
+    "lipstick-jolla-home-qt5-weather-widget-settings",
+    "sailfish-homescreen-services",
+    "sailfish-homescreen-services-libs",
+    "sailfish-wayland-libs"
+   ],
+   "swap": "hard",
+   "replacement": "Nemo Mobile's Glacier home, with a different look",
+   "repos": [],
+   "docs": "https://docs.sailfishos.org/Reference/Core_Areas_and_APIs/Apps_and_MW/Lipstick/"
+  },
+  {
+   "id": "lipstick",
+   "name": "Lipstick compositor",
+   "layer": "UI",
+   "what": "Draws the windows and handles notifications, under the home screen.",
+   "importance": 5,
+   "open": 100,
+   "packages": 1,
+   "closed": [],
+   "swap": null,
+   "replacement": null,
+   "repos": [
+    {
+     "name": "lipstick",
+     "url": "https://github.com/sailfishos/lipstick",
+     "updated": "2026-12-30"
+    }
+   ],
+   "docs": "https://docs.sailfishos.org/Reference/Core_Areas_and_APIs/Apps_and_MW/Lipstick/"
+  },
+  {
+   "id": "settings",
+   "name": "Settings app",
+   "layer": "UI",
+   "what": "The settings pages for the system, accounts and network.",
+   "importance": 4,
+   "open": 0,
+   "packages": 55,
+   "closed": [
+    "jolla-common-configurations",
+    "jolla-developer-mode",
+    "jolla-developer-mode-preload",
+    "jolla-developer-mode-profile",
+    "jolla-settings",
+    "jolla-settings-accounts",
+    "jolla-settings-accounts-extensions",
+    "jolla-settings-accounts-extensions-dropbox",
+    "jolla-settings-accounts-extensions-email",
+    "jolla-settings-accounts-extensions-fruux",
+    "jolla-settings-accounts-extensions-google",
+    "jolla-settings-accounts-extensions-jabber",
+    "jolla-settings-accounts-extensions-jolla",
+    "jolla-settings-accounts-extensions-memotoo",
+    "jolla-settings-accounts-extensions-onedrive",
+    "jolla-settings-accounts-extensions-onlinesync",
+    "jolla-settings-accounts-extensions-yahoo",
+    "jolla-settings-bluetooth",
+    "jolla-settings-homescreen",
+    "jolla-settings-layout",
+    "jolla-settings-networking",
+    "jolla-settings-networking-cellular",
+    "jolla-settings-networking-multisim",
+    "jolla-settings-networking-plugin-vpn-l2tp",
+    "jolla-settings-networking-plugin-vpn-openconnect",
+    "jolla-settings-networking-plugin-vpn-openfortivpn",
+    "jolla-settings-networking-plugin-vpn-openvpn",
+    "jolla-settings-networking-plugin-vpn-pptp",
+    "jolla-settings-networking-plugin-vpn-vpnc",
+    "jolla-settings-networking-plugin-vpn-wireguard",
+    "jolla-settings-networking-tethering",
+    "jolla-settings-networking-vpn",
+    "jolla-settings-sailfishos",
+    "jolla-settings-system",
+    "jolla-settings-system-about-eula-sailfish",
+    "jolla-settings-system-about-product-license-jolla",
+    "jolla-settings-system-about-product-trademark-jolla",
+    "jolla-settings-system-brightness",
+    "jolla-settings-system-developermode",
+    "jolla-settings-system-emergency",
+    "jolla-settings-system-flashlight",
+    "jolla-settings-system-jp2601",
+    "jolla-settings-system-location",
+    "jolla-settings-system-nfc",
+    "jolla-settings-system-orientation",
+    "jolla-settings-system-presence",
+    "jolla-settings-system-reset",
+    "jolla-settings-system-sideloading",
+    "jolla-startupwizard",
+    "libjollasettingssailfishos",
+    "sailfish-privacyswitch",
+    "sailfish-settings-networking",
+    "sailfish-settings-networking-vpn",
+    "sailfish-tutorial-default",
+    "sailfish-tutorial-default-data"
+   ],
+   "swap": "medium",
+   "replacement": "New pages over the open system interfaces",
+   "repos": [],
+   "docs": null
+  },
+  {
+   "id": "components",
+   "name": "Shared app parts",
+   "layer": "UI",
+   "what": "File and contact pickers, time zone and phone widgets that several apps share.",
+   "importance": 4,
+   "open": 0,
+   "packages": 9,
+   "closed": [
+    "sailfish-components-bluetooth-qt5",
+    "sailfish-components-calendar-qt5",
+    "sailfish-components-contacts-qt5",
+    "sailfish-components-media-qt5",
+    "sailfish-components-pickers-qt5",
+    "sailfish-components-store",
+    "sailfish-components-telephony-qt5",
+    "sailfish-components-textlinking",
+    "sailfish-components-timezone-qt5"
+   ],
+   "swap": "medium",
+   "replacement": "Can be rewritten one by one",
+   "repos": [],
+   "docs": null
+  },
+  {
+   "id": "keyboard",
+   "name": "On-screen keyboard",
+   "layer": "UI",
+   "what": "Jolla's keyboard and its layouts. The engine below it, Maliit, is open.",
+   "importance": 4,
+   "open": 0,
+   "packages": 7,
+   "closed": [
+    "jolla-keyboard",
+    "jolla-keyboard-layout-chinese",
+    "jolla-keyboard-layout-indian",
+    "jolla-keyboard-layout-kazakh",
+    "jolla-keyboard-layout-russian",
+    "jolla-keyboard-layout-tatar",
+    "jolla-keyboard-layout-western"
+   ],
+   "swap": "easy",
+   "replacement": "Maliit's own keyboard, or community layouts",
+   "repos": [],
+   "docs": null
+  },
+  {
+   "id": "prediction",
+   "name": "Word prediction and handwriting",
+   "layer": "UI",
+   "what": "Suggestions while typing (Nuance XT9) and handwriting input.",
+   "importance": 2,
+   "open": 0,
+   "packages": 6,
+   "closed": [
+    "jolla-handwriting",
+    "jolla-keyboard-hwr",
+    "jolla-keyboard-settings-xt9",
+    "jolla-xt9",
+    "jolla-xt9-cp",
+    "jolla-xt9-server"
+   ],
+   "swap": "easy",
+   "replacement": "Presage and Hunspell; Whisper for speech",
+   "repos": [],
+   "docs": null
+  },
+  {
+   "id": "themes",
+   "name": "Icons, sounds and ambiences",
+   "layer": "UI",
+   "what": "Jolla's icons, ringtones and wallpapers.",
+   "importance": 2,
+   "open": 0,
+   "packages": 25,
+   "closed": [
+    "jolla-ambient-sound-theme",
+    "sailfish-content-ambiences-2026",
+    "sailfish-content-ambiences-default-about",
+    "sailfish-content-ambiences-default-airy",
+    "sailfish-content-ambiences-default-community",
+    "sailfish-content-ambiences-default-default-ambience",
+    "sailfish-content-ambiences-default-favorites",
+    "sailfish-content-ambiences-default-flow",
+    "sailfish-content-ambiences-default-glacial",
+    "sailfish-content-ambiences-default-origami",
+    "sailfish-content-ambiences-default-party",
+    "sailfish-content-ambiences-default-rolling",
+    "sailfish-content-ambiences-default-sailfish3",
+    "sailfish-content-ambiences-default-sailing",
+    "sailfish-content-ambiences-default-salamander",
+    "sailfish-content-ambiences-default-silent",
+    "sailfish-content-ambiences-default-work",
+    "sailfish-content-apps-default-configs",
+    "sailfish-content-browser-default",
+    "sailfish-content-gallery-default",
+    "sailfish-content-graphics-closed-z1.5",
+    "sailfish-content-graphics-default",
+    "sailfish-content-graphics-default-z1.5",
+    "sailfish-content-profiled-settings-default",
+    "sailfish-content-tones-default"
+   ],
+   "swap": "easy",
+   "replacement": "Any free icon, sound and wallpaper set",
+   "repos": [],
+   "docs": null
+  },
+  {
+   "id": "fonts",
+   "name": "Fonts",
+   "layer": "UI",
+   "what": "Sail Sans and the other system fonts.",
+   "importance": 2,
+   "open": 100,
+   "packages": 1,
+   "closed": [],
+   "swap": null,
+   "replacement": null,
+   "repos": [
+    {
+     "name": "sailfish-fonts",
+     "url": "https://github.com/sailfishos/sailfish-fonts",
+     "updated": "2026-09-22"
+    }
+   ],
+   "docs": null
+  },
+  {
+   "id": "phone",
+   "name": "Phone app",
+   "layer": "Apps",
+   "what": "The dialer and call screens. The call service behind it is open.",
+   "importance": 4,
+   "open": 0,
+   "packages": 2,
+   "closed": [
+    "obexd-calldata-provider",
+    "voicecall-ui-jolla"
+   ],
+   "swap": "medium",
+   "replacement": "A new dialer over the open voicecall service",
+   "repos": [],
+   "docs": "https://docs.sailfishos.org/Reference/Core_Areas_and_APIs/Apps_and_MW/Telephony/"
+  },
+  {
+   "id": "messages",
+   "name": "Messages app",
+   "layer": "Apps",
+   "what": "SMS, MMS and chat.",
+   "importance": 4,
+   "open": 0,
+   "packages": 1,
+   "closed": [
+    "jolla-messages"
+   ],
+   "swap": "medium",
+   "replacement": "A new app over the open Telepathy services",
+   "repos": [],
+   "docs": "https://docs.sailfishos.org/Reference/Core_Areas_and_APIs/Apps_and_MW/Messaging/"
+  },
+  {
+   "id": "people",
+   "name": "People app",
+   "layer": "Apps",
+   "what": "The address book. Its database is open.",
+   "importance": 4,
+   "open": 0,
+   "packages": 1,
+   "closed": [
+    "jolla-contacts"
+   ],
+   "swap": "medium",
+   "replacement": "A new app over the open contacts database",
+   "repos": [],
+   "docs": "https://docs.sailfishos.org/Reference/Core_Areas_and_APIs/Apps_and_MW/Contacts/"
+  },
+  {
+   "id": "email",
+   "name": "Email app",
+   "layer": "Apps",
+   "what": "The mail screens. The mail engine is open.",
+   "importance": 3,
+   "open": 0,
+   "packages": 1,
+   "closed": [
+    "jolla-email"
+   ],
+   "swap": "easy",
+   "replacement": "Another Linux mail app",
+   "repos": [],
+   "docs": "https://docs.sailfishos.org/Reference/Core_Areas_and_APIs/Apps_and_MW/Email/"
+  },
+  {
+   "id": "calendar",
+   "name": "Calendar app",
+   "layer": "Apps",
+   "what": "The calendar screens. The storage is open.",
+   "importance": 3,
+   "open": 0,
+   "packages": 1,
+   "closed": [
+    "jolla-calendar"
+   ],
+   "swap": "easy",
+   "replacement": "A new app over the open calendar storage",
+   "repos": [],
+   "docs": "https://docs.sailfishos.org/Reference/Core_Areas_and_APIs/Apps_and_MW/Calendar/"
+  },
+  {
+   "id": "clock",
+   "name": "Clock and alarms",
+   "layer": "Apps",
+   "what": "Alarms, timers and the alarm screen.",
+   "importance": 3,
+   "open": 0,
+   "packages": 2,
+   "closed": [
+    "jolla-alarm-ui",
+    "jolla-clock"
+   ],
+   "swap": "easy",
+   "replacement": "A new app over the open alarm service",
+   "repos": [],
+   "docs": "https://docs.sailfishos.org/Reference/Core_Areas_and_APIs/Apps_and_MW/Alarms/"
+  },
+  {
+   "id": "media",
+   "name": "Media player",
+   "layer": "Apps",
+   "what": "Plays music.",
+   "importance": 2,
+   "open": 0,
+   "packages": 2,
+   "closed": [
+    "jolla-mediaplayer",
+    "libjollamediaplayer"
+   ],
+   "swap": "easy",
+   "replacement": "Several open players exist",
+   "repos": [],
+   "docs": "https://docs.sailfishos.org/Reference/Core_Areas_and_APIs/Multimedia/"
+  },
+  {
+   "id": "calculator",
+   "name": "Calculator and voice recorder",
+   "layer": "Apps",
+   "what": "Two small tools.",
+   "importance": 1,
+   "open": 0,
+   "packages": 2,
+   "closed": [
+    "jolla-calculator",
+    "sailfish-audiorecorder"
+   ],
+   "swap": "easy",
+   "replacement": "Many open ones",
+   "repos": [],
+   "docs": null
+  },
+  {
+   "id": "camera",
+   "name": "Camera app",
+   "layer": "Apps",
+   "what": "Photos and video. Public since October 2025.",
+   "importance": 4,
+   "open": 100,
+   "packages": 1,
+   "closed": [],
+   "swap": null,
+   "replacement": null,
+   "repos": [
+    {
+     "name": "jolla-camera",
+     "url": "https://github.com/sailfishos/jolla-camera",
+     "updated": "2026-12-29"
+    }
+   ],
+   "docs": null
+  },
+  {
+   "id": "gallery",
+   "name": "Gallery app",
+   "layer": "Apps",
+   "what": "Shows photos and video. Public since December 2025; the Dropbox and OneDrive add-ons are still closed.",
+   "importance": 3,
+   "open": 43,
+   "packages": 7,
+   "closed": [
+    "jolla-gallery-ambience",
+    "jolla-gallery-extensions",
+    "jolla-gallery-extensions-dropbox",
+    "jolla-gallery-extensions-onedrive"
+   ],
+   "swap": "easy",
+   "replacement": "The closed add-ons are optional",
+   "repos": [
+    {
+     "name": "jolla-gallery",
+     "url": "https://github.com/sailfishos/jolla-gallery",
+     "updated": "2026-12-31"
+    }
+   ],
+   "docs": null
+  },
+  {
+   "id": "notes",
+   "name": "Notes app",
+   "layer": "Apps",
+   "what": "Short text notes. Public since September 2025.",
+   "importance": 2,
+   "open": 100,
+   "packages": 1,
+   "closed": [],
+   "swap": null,
+   "replacement": null,
+   "repos": [
+    {
+     "name": "jolla-notes",
+     "url": "https://github.com/sailfishos/jolla-notes",
+     "updated": "2026-06-11"
+    }
+   ],
+   "docs": null
+  },
+  {
+   "id": "weather",
+   "name": "Weather app",
+   "layer": "Apps",
+   "what": "The forecast. Public since September 2025.",
+   "importance": 1,
+   "open": 100,
+   "packages": 4,
+   "closed": [],
+   "swap": null,
+   "replacement": null,
+   "repos": [
+    {
+     "name": "sailfish-weather",
+     "url": "https://github.com/sailfishos/sailfish-weather",
+     "updated": "2026-11-27"
+    }
+   ],
+   "docs": null
+  },
+  {
+   "id": "office",
+   "name": "Documents app",
+   "layer": "Apps",
+   "what": "Opens PDF and office files.",
+   "importance": 2,
+   "open": 100,
+   "packages": 14,
+   "closed": [],
+   "swap": null,
+   "replacement": null,
+   "repos": [
+    {
+     "name": "sailfish-office",
+     "url": "https://github.com/sailfishos/sailfish-office",
+     "updated": "2026-12-28"
+    }
+   ],
+   "docs": null
+  },
+  {
+   "id": "browser",
+   "name": "Browser",
+   "layer": "Apps",
+   "what": "The web browser and its engine, based on Firefox.",
+   "importance": 4,
+   "open": 100,
+   "packages": 27,
+   "closed": [],
+   "swap": null,
+   "replacement": null,
+   "repos": [
+    {
+     "name": "sailfish-browser",
+     "url": "https://github.com/sailfishos/sailfish-browser",
+     "updated": "2026-12-30"
+    }
+   ],
+   "docs": "https://docs.sailfishos.org/Reference/Core_Areas_and_APIs/Browser/"
+  },
+  {
+   "id": "tools",
+   "name": "Files, terminal and utilities",
+   "layer": "Apps",
+   "what": "File manager parts, the terminal and system tools.",
+   "importance": 2,
+   "open": 88,
+   "packages": 8,
+   "closed": [
+    "sailfish-archive"
+   ],
+   "swap": "easy",
+   "replacement": "Only the archive helper is closed",
+   "repos": [
+    {
+     "name": "sailfish-utilities",
+     "url": "https://github.com/sailfishos/sailfish-utilities",
+     "updated": "2026-12-04"
+    }
+   ],
+   "docs": null
+  },
+  {
+   "id": "store",
+   "name": "Jolla Store",
+   "layer": "Services",
+   "what": "Jolla's app store and its preinstalled files.",
+   "importance": 2,
+   "open": 0,
+   "packages": 3,
+   "closed": [
+    "sailfish-installationhandler",
+    "store-client",
+    "store-client-common"
+   ],
+   "swap": "easy",
+   "replacement": "Storeman and Chum already do this",
+   "repos": [],
+   "docs": null
+  },
+  {
+   "id": "update",
+   "name": "System updates",
+   "layer": "Services",
+   "what": "Offers and installs new versions of the system.",
+   "importance": 4,
+   "open": 0,
+   "packages": 5,
+   "closed": [
+    "os-update-service",
+    "sailfish-upgrade-ui",
+    "sailfish-upgrade-ui-resources-logo-z1.5",
+    "sailfish-upgrade-ui-resources-z1.5",
+    "ssu-vendor-data-jolla"
+   ],
+   "swap": "medium",
+   "replacement": "The open command line tools under it can update too",
+   "repos": [],
+   "docs": null
+  },
+  {
+   "id": "encryption",
+   "name": "Encryption and device lock",
+   "layer": "Services",
+   "what": "Unlocks the encrypted storage, and checks PIN and fingerprint.",
+   "importance": 4,
+   "open": 0,
+   "packages": 8,
+   "closed": [
+    "sailfish-device-encryption-service",
+    "sailfish-device-encryption-settings",
+    "sailfish-device-encryption-unlock-ui",
+    "sailfish-device-encryption-unlock-ui-resources-z1.5",
+    "sailfish-devicelock-fpd",
+    "sailfish-devicelock-libs",
+    "sailfish-fpd",
+    "sailfish-fpd-slave-binder"
+   ],
+   "swap": "medium",
+   "replacement": "Standard LUKS tools; security code needs care",
+   "repos": [],
+   "docs": "https://docs.sailfishos.org/Reference/Security/"
+  },
+  {
+   "id": "policy",
+   "name": "Device policy (MDM)",
+   "layer": "Services",
+   "what": "Lets companies restrict a phone. Some settings also depend on it.",
+   "importance": 2,
+   "open": 0,
+   "packages": 1,
+   "closed": [
+    "sailfish-policy"
+   ],
+   "swap": "medium",
+   "replacement": null,
+   "repos": [],
+   "docs": null
+  },
+  {
+   "id": "vault",
+   "name": "Backup app",
+   "layer": "Services",
+   "what": "The screens for backup and restore. The engine, vault, is open.",
+   "importance": 2,
+   "open": 33,
+   "packages": 3,
+   "closed": [
+    "jolla-vault",
+    "jolla-vault-units"
+   ],
+   "swap": "easy",
+   "replacement": "A new front for the open engine",
+   "repos": [
+    {
+     "name": "vault",
+     "url": "https://github.com/sailfishos/vault",
+     "updated": "2026-07-10"
+    }
+   ],
+   "docs": null
+  },
+  {
+   "id": "exchange",
+   "name": "Microsoft Exchange",
+   "layer": "Services",
+   "what": "Mail, calendar and contacts from Exchange (ActiveSync).",
+   "importance": 1,
+   "open": 0,
+   "packages": 5,
+   "closed": [
+    "buteo-sync-plugins-sailfisheas",
+    "libsailfish-eas",
+    "libsailfish-eas-common",
+    "qmf-eas-plugin",
+    "sailfish-eas"
+   ],
+   "swap": "medium",
+   "replacement": "CalDAV, CardDAV and IMAP cover most people",
+   "repos": [],
+   "docs": null
+  },
+  {
+   "id": "accounts",
+   "name": "Accounts and sync",
+   "layer": "Services",
+   "what": "Signing in to online services, and syncing calendars and contacts.",
+   "importance": 3,
+   "open": 89,
+   "packages": 35,
+   "closed": [
+    "libjollasignontrampolineservice-qt5",
+    "libjollasignonuiservice-qt5",
+    "libjollasignonuiservice-qt5-plugin",
+    "libsailfishkeyprovider-data-jolla"
+   ],
+   "swap": "medium",
+   "replacement": "The closed parts are mostly sign-in screens",
+   "repos": [
+    {
+     "name": "buteo-syncfw",
+     "url": "https://github.com/sailfishos/buteo-syncfw",
+     "updated": "2026-12-21"
+    }
+   ],
+   "docs": "https://docs.sailfishos.org/Reference/Core_Areas_and_APIs/Apps_and_MW/Accounts_and_SSO/"
+  },
+  {
+   "id": "sharing",
+   "name": "Sharing between apps",
+   "layer": "Services",
+   "what": "The Share menu and where it can send things.",
+   "importance": 2,
+   "open": 73,
+   "packages": 11,
+   "closed": [
+    "transferengine-plugin-bluetooth",
+    "transferengine-plugin-core",
+    "transferengine-plugins"
+   ],
+   "swap": "easy",
+   "replacement": "Small add-ons",
+   "repos": [
+    {
+     "name": "transfer-engine",
+     "url": "https://github.com/sailfishos/transfer-engine",
+     "updated": "2026-12-31"
+    }
+   ],
+   "docs": null
+  },
+  {
+   "id": "android",
+   "name": "Android app support",
+   "layer": "Services",
+   "what": "Runs Android apps. Part of it is Android itself, which is open, but Jolla's package isn't.",
+   "importance": 3,
+   "open": 0,
+   "packages": 24,
+   "closed": [
+    "aliendalvik-configs",
+    "aliendalvik-microg",
+    "apkd-plugin-display-mce",
+    "apkd-plugin-geo-qtpositioning",
+    "apkd-plugin-launchers-fdo-ext",
+    "apkd-plugin-media-mpris",
+    "apkd-plugin-mobiledata-qofono",
+    "apkd-plugin-notifications-fdo-ext",
+    "apkd-plugin-permissions-sfos",
+    "apkd-plugin-wifi-connman",
+    "apkd-sharing-sfos",
+    "apkd8",
+    "apkd8-android-settings",
+    "appsupport-bridge-bt",
+    "appsupport-config-generator",
+    "appsupport-configs-user",
+    "appsupport15-product-microg-unprivileged",
+    "appsupport15-system-unprivileged",
+    "appsupportaudio",
+    "appsupportaudio-plugin-pulseaudio",
+    "appsupportaudio-plugin-sailfish",
+    "appsupportkeyboardservice",
+    "libapkd",
+    "libappsupportaudio"
+   ],
+   "swap": "medium",
+   "replacement": "Waydroid",
+   "repos": [],
+   "docs": "https://docs.sailfishos.org/Reference/Android_Compatibility/"
+  },
+  {
+   "id": "secrets",
+   "name": "Password and key storage",
+   "layer": "Services",
+   "what": "Keeps passwords and keys for apps.",
+   "importance": 3,
+   "open": 100,
+   "packages": 12,
+   "closed": [],
+   "swap": null,
+   "replacement": null,
+   "repos": [
+    {
+     "name": "sailfish-secrets",
+     "url": "https://github.com/sailfishos/sailfish-secrets",
+     "updated": "2026-12-29"
+    }
+   ],
+   "docs": "https://docs.sailfishos.org/Reference/Core_Areas_and_APIs/Apps_and_MW/Secrets_and_Crypto/"
+  },
+  {
+   "id": "sandbox",
+   "name": "App sandbox",
+   "layer": "Services",
+   "what": "Limits what each app may use.",
+   "importance": 4,
+   "open": 100,
+   "packages": 5,
+   "closed": [],
+   "swap": null,
+   "replacement": null,
+   "repos": [
+    {
+     "name": "sailjail",
+     "url": "https://github.com/sailfishos/sailjail",
+     "updated": "2026-04-22"
+    },
+    {
+     "name": "sailjail-permissions",
+     "url": "https://github.com/sailfishos/sailjail-permissions",
+     "updated": "2026-12-18"
+    }
+   ],
+   "docs": "https://docs.sailfishos.org/Reference/Security/"
+  },
+  {
+   "id": "packages",
+   "name": "Package management",
+   "layer": "Services",
+   "what": "Installs and updates packages.",
+   "importance": 4,
+   "open": 100,
+   "packages": 13,
+   "closed": [],
+   "swap": null,
+   "replacement": null,
+   "repos": [
+    {
+     "name": "ssu",
+     "url": "https://github.com/sailfishos/ssu",
+     "updated": "2026-12-09"
+    }
+   ],
+   "docs": "https://docs.sailfishos.org/Reference/Software_Packaging/"
+  },
+  {
+   "id": "qt",
+   "name": "Qt 5.6 with Jolla's changes",
+   "layer": "Middleware",
+   "what": "The framework all the apps and the UI are written in.",
+   "importance": 5,
+   "open": 100,
+   "packages": 72,
+   "closed": [],
+   "swap": null,
+   "replacement": null,
+   "repos": [
+    {
+     "name": "qtbase",
+     "url": "https://github.com/sailfishos/qtbase",
+     "updated": "2026-12-05"
+    },
+    {
+     "name": "qtwayland",
+     "url": "https://github.com/sailfishos/qtwayland",
+     "updated": "2026-11-05"
+    }
+   ],
+   "docs": "https://docs.sailfishos.org/Reference/Qt/"
+  },
+  {
+   "id": "telephony",
+   "name": "Calls, SMS and mobile data",
+   "layer": "Middleware",
+   "what": "Talks to the modem and handles calls and messages. One add-on for MediaTek modems is closed.",
+   "importance": 5,
+   "open": 97,
+   "packages": 32,
+   "closed": [
+    "ofono-vendor-mtk-radio-plugin"
+   ],
+   "swap": "hard",
+   "replacement": "Only the MediaTek add-on, which other phones don't need",
+   "repos": [
+    {
+     "name": "ofono",
+     "url": "https://github.com/sailfishos/ofono",
+     "updated": "2026-12-31"
+    },
+    {
+     "name": "voicecall",
+     "url": "https://github.com/sailfishos/voicecall",
+     "updated": "2026-12-30"
+    }
+   ],
+   "docs": "https://docs.sailfishos.org/Reference/Core_Areas_and_APIs/Networking/Cellular_Telephony_Architecture/"
+  },
+  {
+   "id": "network",
+   "name": "Wi-Fi, VPN and Bluetooth",
+   "layer": "Middleware",
+   "what": "Connections of every kind.",
+   "importance": 5,
+   "open": 95,
+   "packages": 44,
+   "closed": [
+    "connman-configs-sailfish",
+    "obexd-contentfilter-helper"
+   ],
+   "swap": "easy",
+   "replacement": "Only small default settings are closed",
+   "repos": [
+    {
+     "name": "connman",
+     "url": "https://github.com/sailfishos/connman",
+     "updated": "2026-12-31"
+    },
+    {
+     "name": "bluez5",
+     "url": "https://github.com/sailfishos/bluez5",
+     "updated": "2026-12-29"
+    }
+   ],
+   "docs": "https://docs.sailfishos.org/Reference/Core_Areas_and_APIs/Networking/"
+  },
+  {
+   "id": "data",
+   "name": "Contacts, calendar and mail engines",
+   "layer": "Middleware",
+   "what": "The storage and services under the personal apps.",
+   "importance": 4,
+   "open": 100,
+   "packages": 22,
+   "closed": [],
+   "swap": null,
+   "replacement": null,
+   "repos": [
+    {
+     "name": "nemo-qml-plugin-contacts",
+     "url": "https://github.com/sailfishos/nemo-qml-plugin-contacts",
+     "updated": "2026-12-27"
+    },
+    {
+     "name": "mkcal",
+     "url": "https://github.com/sailfishos/mkcal",
+     "updated": "2026-12-02"
+    }
+   ],
+   "docs": "https://docs.sailfishos.org/Reference/Core_Areas_and_APIs/Apps_and_MW/"
+  },
+  {
+   "id": "audio",
+   "name": "Sound, video and camera engine",
+   "layer": "Middleware",
+   "what": "Plays and records, through the Android drivers.",
+   "importance": 4,
+   "open": 98,
+   "packages": 63,
+   "closed": [
+    "ngfd-settings-sailfish"
+   ],
+   "swap": "easy",
+   "replacement": "Only a small settings package is closed",
+   "repos": [
+    {
+     "name": "gst-droid",
+     "url": "https://github.com/sailfishos/gst-droid",
+     "updated": "2026-12-10"
+    },
+    {
+     "name": "droidmedia",
+     "url": "https://github.com/sailfishos/droidmedia",
+     "updated": "2026-12-09"
+    }
+   ],
+   "docs": "https://docs.sailfishos.org/Reference/Core_Areas_and_APIs/Multimedia/"
+  },
+  {
+   "id": "sensors",
+   "name": "Location, NFC and sensors",
+   "layer": "Middleware",
+   "what": "GPS, NFC, rotation and light sensors.",
+   "importance": 3,
+   "open": 100,
+   "packages": 13,
+   "closed": [],
+   "swap": null,
+   "replacement": null,
+   "repos": [
+    {
+     "name": "sensorfw",
+     "url": "https://github.com/sailfishos/sensorfw",
+     "updated": "2026-11-10"
+    },
+    {
+     "name": "nfcd",
+     "url": "https://github.com/sailfishos/nfcd",
+     "updated": "2026-12-29"
+    }
+   ],
+   "docs": "https://docs.sailfishos.org/Reference/Core_Areas_and_APIs/Apps_and_MW/Positioning/"
+  },
+  {
+   "id": "system",
+   "name": "Phone system services",
+   "layer": "Middleware",
+   "what": "Screen, buttons, battery, USB and system settings.",
+   "importance": 5,
+   "open": 94,
+   "packages": 48,
+   "closed": [
+    "jolla-actdead-charging",
+    "mtp-vendor-configuration-sailfish",
+    "systemd-config-sailfish"
+   ],
+   "swap": "easy",
+   "replacement": "Only small settings files are closed",
+   "repos": [
+    {
+     "name": "mce",
+     "url": "https://github.com/sailfishos/mce",
+     "updated": "2026-12-18"
+    },
+    {
+     "name": "nemo-qml-plugin-systemsettings",
+     "url": "https://github.com/sailfishos/nemo-qml-plugin-systemsettings",
+     "updated": "2026-11-26"
+    }
+   ],
+   "docs": null
+  },
+  {
+   "id": "maliit",
+   "name": "Keyboard engine (Maliit)",
+   "layer": "Middleware",
+   "what": "Connects the on-screen keyboard to the apps.",
+   "importance": 3,
+   "open": 100,
+   "packages": 2,
+   "closed": [],
+   "swap": null,
+   "replacement": null,
+   "repos": [
+    {
+     "name": "maliit-framework",
+     "url": "https://github.com/sailfishos/maliit-framework",
+     "updated": "2025-05-06"
+    }
+   ],
+   "docs": null
+  },
+  {
+   "id": "hybris",
+   "name": "Android driver bridge",
+   "layer": "Hardware",
+   "what": "Lets Linux use the phone's Android drivers.",
+   "importance": 5,
+   "open": 100,
+   "packages": 10,
+   "closed": [],
+   "swap": null,
+   "replacement": null,
+   "repos": [
+    {
+     "name": "libhybris",
+     "url": "https://github.com/sailfishos-mirror/libhybris",
+     "updated": "2026-06-25"
+    },
+    {
+     "name": "libgbinder",
+     "url": "https://github.com/mer-hybris/libgbinder",
+     "updated": "2026-12-16"
+    }
+   ],
+   "docs": "https://docs.sailfishos.org/Reference/Architecture/"
+  },
+  {
+   "id": "kernel",
+   "name": "Kernel and phone setup",
+   "layer": "Hardware",
+   "what": "The Linux kernel and the settings for this phone model.",
+   "importance": 5,
+   "open": 100,
+   "packages": 13,
+   "closed": [],
+   "swap": null,
+   "replacement": null,
+   "repos": [
+    {
+     "name": "droid-hal-device",
+     "url": "https://github.com/mer-hybris/droid-hal-device",
+     "updated": "2026-12-15"
+    }
+   ],
+   "docs": "https://docs.sailfishos.org/Reference/Architecture/"
+  },
+  {
+   "id": "drivers",
+   "name": "Phone maker's drivers",
+   "layer": "Hardware",
+   "what": "Files from the chip and phone makers. The package says it's open, but the drivers inside are not. Nearly every phone has this problem.",
+   "importance": 5,
+   "open": 0,
+   "packages": 5,
+   "closed": [
+    "droid-hal-jp2601-img-vbmeta",
+    "platform-images-jp2601"
+   ],
+   "swap": "hard",
+   "replacement": "Only on phones with open drivers, such as the PinePhone",
+   "repos": [],
+   "docs": null
+  },
+  {
+   "id": "factory",
+   "name": "Factory test app",
+   "layer": "Hardware",
+   "what": "Checks the hardware.",
+   "importance": 1,
+   "open": 0,
+   "packages": 4,
+   "closed": [
+    "csd",
+    "csd-content-default",
+    "sailfish-aml",
+    "sailfish-aml-data"
+   ],
+   "swap": "easy",
+   "replacement": "Not needed to use the phone",
+   "repos": [],
+   "docs": null
+  },
+  {
+   "id": "base",
+   "name": "Linux base system",
+   "layer": "Base",
+   "what": "The same system libraries and tools as on other Linux systems.",
+   "importance": 5,
+   "open": 100,
+   "packages": 212,
+   "closed": [],
+   "swap": null,
+   "replacement": null,
+   "repos": [
+    {
+     "name": "systemd",
+     "url": "https://github.com/sailfishos/systemd",
+     "updated": "2026-12-23"
+    },
+    {
+     "name": "glibc",
+     "url": "https://github.com/sailfishos/glibc",
+     "updated": "2026-12-30"
+    }
+   ],
+   "docs": "https://docs.sailfishos.org/Reference/Architecture/"
+  }
+ ]
+}
