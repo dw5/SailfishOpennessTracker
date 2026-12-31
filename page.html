@@ -135,7 +135,7 @@ ${c.closed.length?`<details><summary>${c.closed.length} closed package${c.closed
 <div><label>Importance<select id="i-${c.id}" data-id="${c.id}">${[5,4,3,2,1].map(n=>`<option ${n===w(c)?'selected':''}>${n}</option>`).join('')}</select></label></div></section>`).join('')
 }
 function pk(c,a){const n=k=>c.sources[k]?`<a href="${e(c.sources[k])}">${e(k)}</a>`:e(k),r=a.filter(k=>!c.notes[k])
- return (r.length?`<code>${r.map(n).join(', ')}</code>`:'')+a.filter(k=>c.notes[k]).map(k=>`<p><code>${n(k)}</code>: ${e(c.notes[k])}</p>`).join('')}
+ return (r.length?`<code>${r.map(n).join(', ')}</code>`:'')+a.filter(k=>c.notes[k]).map(k=>`<p><code>${n(k)}</code>: ${md(c.notes[k])}</p>`).join('')}
 const save=()=>{try{localStorage.setItem(K,JSON.stringify(I))}catch{}}
 $('list').addEventListener('change',v=>{const t=v.target;if(!t.dataset.id)return;I[t.dataset.id]=+t.value;save();scores();list();$(t.id)?.focus()})
 $('reset').addEventListener('click',()=>{I={};save();scores();list()})

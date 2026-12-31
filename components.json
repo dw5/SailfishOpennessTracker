@@ -164,7 +164,10 @@
     "jolla-settings-accounts-extensions-webcal",
     "jolla-settings-transferui-qt5"
    ],
-   "notes": {},
+   "notes": {
+    "jolla-settings-accounts-extensions-webcal": "Labelled BSD, but names no source page. It has the same version number as Jolla's closed account settings. The part that syncs these calendars [is public](https://github.com/sailfishos/buteo-sync-plugin-webcal).",
+    "jolla-settings-transferui-qt5": "Labelled BSD, but its GitHub link gives a 404. There's [a copy from 2023](https://github.com/icefishos/declarative-transferengine)."
+   },
    "sources": {},
    "forced": false,
    "swap": "medium",
@@ -812,7 +815,9 @@
     "sailfish-utilities",
     "zxing-cpp"
    ],
-   "notes": {},
+   "notes": {
+    "sailfish-components-filemanager": "Labelled BSD, but its GitHub link gives a 404. There's [a copy from 2023](https://github.com/icefishos/sailfish-components-filemanager)."
+   },
    "sources": {
     "fingerterm": "https://github.com/sailfishos/fingerterm",
     "nemo-qml-plugin-filemanager": "https://github.com/sailfishos/nemo-qml-plugin-filemanager",
@@ -1202,7 +1207,9 @@
     "signon-qt5",
     "telepathy-accounts-signon"
    ],
-   "notes": {},
+   "notes": {
+    "jolla-signon-ui": "Labelled BSD, but names no source page."
+   },
    "sources": {
     "buteo-sync-plugin-caldav": "https://github.com/sailfishos/buteo-sync-plugin-caldav",
     "buteo-sync-plugin-carddav": "https://github.com/sailfishos/buteo-sync-plugin-carddav",
@@ -1271,6 +1278,8 @@
     "transferengine-plugin-nextcloud"
    ],
    "notes": {
+    "declarative-transferengine-qt5": "Labelled BSD, but its GitHub link gives a 404. There's [a copy from 2023](https://github.com/icefishos/declarative-transferengine).",
+    "sailfishshare-components": "Labelled BSD, but its GitHub link gives a 404. There's [a copy from 2023](https://github.com/icefishos/declarative-transferengine).",
     "transferengine-plugin-bluetooth": "Sends files over Bluetooth.",
     "transferengine-plugins": "More places to send files to, such as email, messages and online services."
    },
@@ -1334,7 +1343,9 @@
     "lxc",
     "lxc-libs"
    ],
-   "notes": {},
+   "notes": {
+    "libqapk": "Labelled open (Apache), but its link goes to a page on Jolla's Bitbucket that gives a 404."
+   },
    "sources": {
     "lxc": "https://github.com/sailfishos/lxc",
     "lxc-libs": "https://github.com/sailfishos/lxc"
@@ -1756,7 +1767,8 @@
     "voicecall-qt5-plugin-voicecall-filter"
    ],
    "notes": {
-    "ofono-vendor-mtk-radio-plugin": "Lets the open phone service, oFono, use MediaTek modems."
+    "ofono-vendor-mtk-radio-plugin": "Lets the open phone service, oFono, use MediaTek modems.",
+    "simkit": "Labelled open (Apache), but names no source page."
    },
    "sources": {
     "cell-broadcast-provider-info": "https://github.com/sailfishos/cell-broadcast-provider-info",
@@ -2093,6 +2105,7 @@
    },
    "sources": {
     "alsa-lib": "https://github.com/sailfishos/alsa-lib",
+    "audiosystem-passthrough": "https://github.com/mer-hybris/audiosystem-passthrough",
     "droidmedia": "https://github.com/sailfishos/droidmedia",
     "ffmpeg": "https://github.com/sailfishos/ffmpeg",
     "ffmpeg-tools": "https://github.com/sailfishos/ffmpeg",
@@ -2312,7 +2325,8 @@
     "yamuisplash-logo-default"
    ],
    "notes": {
-    "jolla-actdead-charging": "The charging animation while the phone is off."
+    "jolla-actdead-charging": "The charging animation while the phone is off.",
+    "sailfish-minui-resources-z1.5": "Labelled BSD, but its GitHub link gives a 404. There's [a copy from 2023](https://github.com/icefishos/sailfish-minui)."
    },
    "sources": {
     "yamui": "https://github.com/sailfishos/yamui",
@@ -2383,6 +2397,7 @@
     "usb-moded"
    ],
    "notes": {
+    "jolla-sessions-qt5": "Labelled BSD, but names no source page.",
     "mtp-vendor-configuration-sailfish": "Settings for copying files to a computer over USB.",
     "systemd-config-sailfish": "Settings for systemd, the open program that starts everything."
    },

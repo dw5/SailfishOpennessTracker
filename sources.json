@@ -15,6 +15,7 @@
 "amber-mpris": "https://github.com/sailfishos/amber-mpris",
 "amber-qml-plugin-mpris": "https://github.com/sailfishos/amber-mpris",
 "archivemount": "https://github.com/sailfishos/archivemount",
+"audiosystem-passthrough": "https://github.com/mer-hybris/audiosystem-passthrough",
 "audit-libs": "https://github.com/sailfishos/audit",
 "augeas-libs": "https://github.com/sailfishos/augeas",
 "binder-utils": "https://github.com/sailfishos/binder-utils",

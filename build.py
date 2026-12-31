@@ -91,6 +91,7 @@ FORCE = {"drivers": 0.0}  # The licence label is about the packaging, not the dr
 
 
 # What small closed packages do, where the name doesn't say it.
+DEAD = "Labelled BSD, but its GitHub link gives a 404. There's [a copy from 2023](https://github.com/icefishos/%s)."
 NOTES = {
     "ngfd-settings-sailfish": "Settings for ngfd, the open service that plays sounds and vibrates for calls, messages and alarms. They set what each event sounds and feels like. The ngfd project has open example settings.",
     "ofono-vendor-mtk-radio-plugin": "Lets the open phone service, oFono, use MediaTek modems.",
@@ -100,6 +101,16 @@ NOTES = {
     "systemd-config-sailfish": "Settings for systemd, the open program that starts everything.",
     "jolla-actdead-charging": "The charging animation while the phone is off.",
     "transferengine-plugin-bluetooth": "Sends files over Bluetooth.",
+    "libqapk": "Labelled open (Apache), but its link goes to a page on Jolla's Bitbucket that gives a 404.",
+    "jolla-settings-accounts-extensions-webcal": "Labelled BSD, but names no source page. It has the same version number as Jolla's closed account settings. The part that syncs these calendars [is public](https://github.com/sailfishos/buteo-sync-plugin-webcal).",
+    "jolla-settings-transferui-qt5": DEAD % "declarative-transferengine",
+    "declarative-transferengine-qt5": DEAD % "declarative-transferengine",
+    "sailfishshare-components": DEAD % "declarative-transferengine",
+    "sailfish-components-filemanager": DEAD % "sailfish-components-filemanager",
+    "sailfish-minui-resources-z1.5": DEAD % "sailfish-minui",
+    "jolla-signon-ui": "Labelled BSD, but names no source page.",
+    "jolla-sessions-qt5": "Labelled BSD, but names no source page.",
+    "simkit": "Labelled open (Apache), but names no source page.",
     "droid-system-jp2601": "The phone's Android system files. The open licence covers the scripts that pack them.",
     "droid-system-jp2601-system_ext": "More Android system files, with additions from the makers.",
     "droid-system-jp2601-vendor": "The drivers from the chip and phone makers. Most are closed.",
