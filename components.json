@@ -29,11 +29,13 @@
    ],
    "mixed": [],
    "opened": [],
-   "notes": {},
+   "notes": {
+    "sailfishsilica-qt5": "Partly open in practice. Its licence file says the QML code is BSD and the rest is proprietary: 131 of its 168 QML files carry the BSD text. The compiled core is closed, and Jolla labels the whole package Proprietary, so it counts as closed here."
+   },
    "sources": {},
    "forced": false,
    "swap": "hard",
-   "replacement": "[Kremnium](https://github.com/nemomobile-ux/kremnium) rebuilds it for Qt 6. By [its own count](https://github.com/nemomobile-ux/kremnium/blob/HEAD/docs/compatibility.md), 74 of 86 UI types load, but much of their behaviour is still missing (December 2026). [Onyx](https://codeberg.org/decon/onyx) is another attempt",
+   "replacement": "[Kremnium](https://github.com/nemomobile-ux/kremnium) rebuilds it for Qt 6. By [its own count](https://github.com/nemomobile-ux/kremnium/blob/HEAD/docs/compatibility.md), 74 of 86 UI types load, but much of their behaviour is still missing (December 2026). [Keel](https://github.com/patrickjquinn/Marathon-Shell/tree/HEAD/keel-silica) also brings it to Qt 6, using the parts Jolla put under BSD, and Marathon OS runs on it. [Onyx](https://codeberg.org/decon/onyx) is another attempt",
    "repos": [],
    "docs": "https://docs.sailfishos.org/Reference/Core_Areas_and_APIs/Silica_Component_API/"
   },
@@ -66,7 +68,7 @@
    },
    "forced": false,
    "swap": "hard",
-   "replacement": "Nemo Mobile's Glacier home, with a different look",
+   "replacement": "Nemo Mobile's Glacier home, or [Marathon OS](https://github.com/patrickjquinn/Marathon-Shell), each with a different look",
    "repos": [],
    "docs": "https://docs.sailfishos.org/Reference/Core_Areas_and_APIs/Apps_and_MW/Lipstick/"
   },
