@@ -5,6 +5,9 @@
       rpm -qa --qf '%{NAME}\t%{VERSION}-%{RELEASE}\t%{SIZE}\t%{LICENSE}\t%{URL}\n' on a phone.
       REPOS.json: {name: [[url, created, pushed, ...]]} from GitHub's sailfishos organisations.)
 
+sources.json: the public source of each open package. For Jolla's repositories that comes from the
+build files, which name the packages they make. Otherwise it's the link in the package itself.
+
 A component's openness is the share of its real packages under an open licence. A package
 labelled as both proprietary and BSD counts as half. Translation packs,
 empty packages and package groups ("patterns") don't count. `importance` and `swap` are opinions.
@@ -20,7 +23,7 @@ IGNORE = r"translations|^patterns-|^feature-"
 # id, name, layer, what it does, importance 1-5, swap (easy/medium/hard), what could replace it, repos, docs, packages
 C = [
  ("silica", "Silica UI toolkit", "UI", "The buttons, pages, pulley menus and gestures that nearly every Sailfish app is made of.", 5, "hard", "[Kremnium](https://github.com/nemomobile-ux/kremnium) rebuilds it for Qt 6. By [its own count](https://github.com/nemomobile-ux/kremnium/blob/HEAD/docs/compatibility.md), 74 of 86 UI types load, but much of their behaviour is still missing (December 2026). [Onyx](https://codeberg.org/decon/onyx) is another attempt", [], A+"Silica_Component_API/", r"sailfishsilica|sailfish-silica-background"),
- ("home", "Home screen and app grid", "UI", "What you see after unlocking: home, Events, the top menu, app covers and the lock screen.", 5, "hard", "Nemo Mobile's Glacier home, with a different look", [], A+"Apps_and_MW/Lipstick/", r"lipstick-jolla-home|sailfish-homescreen|eventsview-extensions|ambienced|sailfish-wayland-libs"),
+ ("home", "Home screen and app grid", "UI", "What you see after unlocking: home, Events, the top menu, app covers and the lock screen. The one open package only adds Nextcloud to Events.", 5, "hard", "Nemo Mobile's Glacier home, with a different look", [], A+"Apps_and_MW/Lipstick/", r"lipstick-jolla-home|sailfish-homescreen|eventsview-extensions|ambienced|sailfish-wayland-libs"),
  ("lipstick", "Lipstick compositor", "UI", "Draws the windows and handles notifications, under the home screen.", 5, "", "", ["lipstick"], A+"Apps_and_MW/Lipstick/", r"lipstick-qt5"),
  ("settings", "Settings app", "UI", "The settings pages for the system, accounts and network. The plug-in that reads and changes system settings is open, and new experimental pages are made in the open, in Settings Labs.", 4, "medium", "New pages over the open system interfaces", ["sailfish-settings-labs"], None, r"jolla-settings|libjollasettings|sailfish-settings|jolla-common-conf"),
  ("wizard", "Start-up wizard and tutorial", "UI", "The first setup of a new phone, and the lesson on gestures.", 3, "medium", "New screens over the open system interfaces", [], None, r"jolla-startupwizard|sailfish-tutorial"),
@@ -47,12 +50,12 @@ C = [
  ("tools", "Files, terminal and utilities", "Apps", "The terminal, system tools, QR code reading and the file manager. The file manager has no icon of its own: it's inside Settings, under Storage.", 2, "easy", "Only the archive helper is closed", ["sailfish-utilities"], None, r"fingerterm|sailfish-utilities|sailfish-archive|nemo-qml-plugin-filemanager|sailfish-components-filemanager|qr-filter|zxing"),
 
  ("privacy", "Privacy switch", "Services", "Decides what the Jolla Phone's privacy switch turns off.", 3, "medium", "A new one over the open system services", [], None, r"sailfish-privacyswitch"),
- ("devmode", "Developer mode and SSH", "Services", "Turns on the terminal, full (root) access and remote login. Jolla's switches for it are closed; the SSH programs are the usual open ones.", 2, "medium", "A new switch over the open tools", [], H+"Enabling_Developer_Mode/", r"jolla-developer-mode|jolla-settings-system-developermode|^openssh"),
+ ("devmode", "Developer mode and SSH", "Services", "Turns on the terminal, full (root) access and remote login. Jolla's switches for it are closed; the SSH programs are the usual open ones.", 2, "medium", "A new switch over the open tools", ["openssh"], H+"Enabling_Developer_Mode/", r"jolla-developer-mode|jolla-settings-system-developermode|^openssh"),
  ("users", "Several users and access rights", "Services", "Lets people share a phone with separate accounts, and controls which user may do what.", 2, "", "", ["user-managerd"], H+"Shared_Device_Multiple_Users/", r"user-managerd|sailfish-access-control|^libuser$"),
  ("store", "Jolla Store", "Services", "Jolla's app store and its preinstalled files.", 3, "easy", "Storeman and Chum are open app stores with their own apps. They don't include Jolla Store's catalogue", [], H+"Jolla_Store/", r"store-client|sailfish-installationhandler"),
  ("update", "System updates", "Services", "Offers and installs new versions of the system.", 4, "medium", "The open command line tools under it can update too", [], H+"Managing_Sailfish_OS/Updating_Sailfish_OS/", r"os-update-service|sailfish-upgrade|ssu-vendor"),
- ("lock", "Device lock and fingerprint", "Services", "Checks the security code and fingerprint, and locks the phone.", 4, "medium", "[Community versions](https://github.com/sailfishos-open) exist, but need work for each phone", [], H+"Device_Lock_and_Security_Code/", r"sailfish-devicelock|sailfish-fpd|nemo-qml-plugin-devicelock"),
- ("encryption", "Storage encryption", "Services", "Protects your files if the phone is stolen. The encryption itself is the open Linux standard, LUKS. Jolla's setup and unlock screens around it are closed; they were public under BSD in October 2023, then hidden.", 4, "medium", "[Community versions](https://github.com/sailfishos-open) exist, but need work for each phone", [], H+"Encryption_of_User_Data/", r"sailfish-device-encryption|cryptsetup|libblockdev-crypto"),
+ ("lock", "Device lock and fingerprint", "Services", "Checks the security code and fingerprint, and locks the phone.", 4, "medium", "[Community versions](https://github.com/sailfishos-open) exist, but need work for each phone", ["nemo-qml-plugin-devicelock"], H+"Device_Lock_and_Security_Code/", r"sailfish-devicelock|sailfish-fpd|nemo-qml-plugin-devicelock"),
+ ("encryption", "Storage encryption", "Services", "Protects your files if the phone is stolen. The encryption itself is the open Linux standard, LUKS. Jolla's setup and unlock screens around it are closed; they were public under BSD in October 2023, then hidden.", 4, "medium", "[Community versions](https://github.com/sailfishos-open) exist, but need work for each phone", ["cryptsetup"], H+"Encryption_of_User_Data/", r"sailfish-device-encryption|cryptsetup|libblockdev-crypto"),
  ("policy", "Device policy (MDM)", "Services", "Lets companies restrict a phone. It was public under BSD in October 2023, then hidden. Some settings also depend on it.", 1, "medium", "A new one could be written; most people never need it", [], None, r"sailfish-policy"),
  ("vault", "Backup app", "Services", "The screens for backup and restore. The engine, vault, is open.", 3, "medium", "A new front for the open engine", ["vault"], None, r"jolla-vault|^vault$"),
  ("aml", "Emergency call location", "Services", "Sends your location to the emergency services during an emergency call, where that's supported (AML).", 3, "medium", "A new one over the open phone and location services", [], None, r"sailfish-aml"),
@@ -97,6 +100,9 @@ NOTES = {
     "systemd-config-sailfish": "Settings for systemd, the open program that starts everything.",
     "jolla-actdead-charging": "The charging animation while the phone is off.",
     "transferengine-plugin-bluetooth": "Sends files over Bluetooth.",
+    "droid-system-jp2601": "The phone's Android system files. The open licence covers the scripts that pack them.",
+    "droid-system-jp2601-system_ext": "More Android system files, with additions from the makers.",
+    "droid-system-jp2601-vendor": "The drivers from the chip and phone makers. Most are closed.",
     "transferengine-plugins": "More places to send files to, such as email, messages and online services.",
 }
 KNOWN = r"GPL|BSD|MIT|ASL|Apache|MPL|zlib|ISC|Public Domain|OpenSSL|OFL|AFL|IJG|libtiff|Boost|FTL|CC0"
@@ -111,6 +117,7 @@ def openness(name, licence):
 
 def main(tsv, repofile):
     repos = json.load(open(repofile))
+    sources = json.load(open("sources.json"))
     rows = [r for r in csv.reader(open(tsv), delimiter="\t") if not re.match(SKIP, r[0])
             and not r[1].endswith(".bso") and "next153" not in r[0]]  # not the regular system
     parts = {c[0]: [] for c in C}
@@ -132,7 +139,7 @@ def main(tsv, repofile):
         share = FORCE.get(cid, sum(p["open"] for p in real) / len(real))
         out.append(dict(id=cid, name=name, layer=layer, what=what, importance=imp, open=round(100 * share), share=round(share, 6),
                         packages=len(real), closed=sorted(p["name"] for p in real if not p["open"]), mixed=sorted(p["name"] for p in real if p["open"] == .5),
-                        opened=sorted(p["name"] for p in real if p["open"] == 1), notes={p["name"]: NOTES[p["name"]] for p in real if p["name"] in NOTES}, swap=swap or None, replacement=how or None, repos=links, docs=docs))
+                        opened=sorted(p["name"] for p in real if p["open"] == 1), notes={p["name"]: NOTES[p["name"]] for p in real if p["name"] in NOTES}, sources={p["name"]: sources[p["name"]] for p in real if p["name"] in sources}, forced=cid in FORCE, swap=swap or None, replacement=how or None, repos=links, docs=docs))
     every = [p for ps in parts.values() for p in ps if p["counts"]]
     s = lambda cs, w: round(sum(100 * c["share"] * w(c) for c in cs) / sum(w(c) for c in cs))
     sail = [c for c in out if c["layer"] in ("UI", "Apps", "Services")]

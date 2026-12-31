@@ -97,6 +97,7 @@ details{font-size:14px}summary{cursor:pointer;padding:6px 0}details code{font-si
 <p><strong>A rough guide.</strong> How the system is split into parts is also a choice, so don't read the scores as an exact measurement.</p>
 <p><strong>One correction by hand.</strong> The phone maker's driver packages are mostly labelled open, but that covers the packaging, not most of what's inside. The scores count that whole part as closed. The plain package count keeps the labels. It isn't in the big number at all.</p>
 <p><strong>Labelled open, but the source page is missing.</strong> At least three source projects that packages here point to gave a 404 error: sailfish-components-filemanager, declarative-transferengine and sailfish-minui. Those packages still count as open, because the licence says so.</p>
+<p><strong>Links to the source.</strong> Open packages link to the public project they're built from, where one was found. <span id="nolink"></span> open packages have no such page, mostly the phone model's own setup files.</p>
 <p><strong>Silica is really mixed.</strong> Its licence file puts the QML code under BSD, but the package is labelled proprietary and has no public repository. This page goes by the label, so it counts as closed. Counting it as half open would add <span id="sil"></span> to the big number.</p>
 <p><strong>Only what's on the phone.</strong> Jolla's servers, the developer tools (SDK) and optional packages that weren't installed, such as Hunspell word correction, aren't counted. Sailfish OS 5.2.0.23 came out on 18 December 2026 and isn't covered yet.</p>
 <p><strong>Check it yourself.</strong> <a href="components.json">components.json</a> has all the data, with the licence label of every package.</p>
@@ -117,6 +118,7 @@ function scores(){
  const P=a=>[a.reduce((s,c)=>s+c.share*w(c),0),a.reduce((s,c)=>s+w(c),0)],pt=a=>{const [g,m]=P(a);return `${g.toFixed(1)} of ${m} points, or <strong>${avg(a)}%</strong>`}
  $('sum').innerHTML=`UI, apps and services together earn ${pt(C.filter(c=>top3.includes(c.layer)))}. The whole system earns ${pt(C)}.`
  const eq=a=>Math.round(100*a.reduce((s,c)=>s+c.share,0)/a.length)+'%'
+ $('nolink').textContent=C.reduce((s,c)=>s+c.opened.filter(k=>!c.sources[k]).length,0)
  $('same').innerHTML=`<strong>Does the opinion part decide the result?</strong> Not much. If every part counted the same, the scores would be ${eq(C.filter(c=>top3.includes(c.layer)))} and ${eq(C)}.`
  $('scale').innerHTML=[5,4,3,2,1].map(n=>`<tr><th>${n}</th><td>${M[n]}</td><td class="dim">${C.filter(c=>w(c)===n).map(c=>e(c.name)).join(', ')||'None'}</td></tr>`).join('')
  $('map').innerHTML=Object.keys(L).map(l=>`<div class="lay"><span>${l}<small>${L[l]}</small></span><div class="blocks">${C.filter(c=>c.layer===l).sort((a,b)=>w(b)-w(a)).map(c=>`<a href="#${c.id}" style="--w:${w(c)};--o:${c.open}%" title="${word(c)}">${e(c.name)}</a>`).join('')}</div></div>`).join('')
@@ -129,9 +131,11 @@ function list(){
  $('list').innerHTML=r.map(c=>`<section class="row" id="${c.id}"><div><h3>${e(c.name)}</h3><p>${e(c.what)}</p><span class="dim">${c.layer}, ${c.packages} package${c.packages>1?'s':''}</span></div>
 <div class="side"><strong>${word(c)}</strong><div class="meter" style="--o:${c.open}%"></div>${c.open<100&&c.swap?`<p><strong>${{easy:'Easy',medium:'Some work',hard:'Hard'}[c.swap]} to replace.</strong> ${md(c.replacement||'')}</p>`:''}
 <p>${c.repos.map(r=>`<a href="${e(r.url)}">${e(r.name)}</a> <span class="dim">(updated ${e(r.updated)})</span>`).concat(c.docs?`<a href="${e(c.docs)}">Documentation</a>`:[]).join('<br>')||'<span class="dim">No source or documentation linked</span>'}</p>
-${c.closed.length?`<details><summary>${c.closed.length} closed package${c.closed.length>1?'s':''}</summary><code>${c.closed.filter(k=>!c.notes[k]).map(e).join(', ')}</code>${Object.entries(c.notes).map(([k,v])=>`<p><code>${e(k)}</code>: ${e(v)}</p>`).join('')}</details>`:''}${c.mixed.length?`<details><summary>${c.mixed.length} partly open package${c.mixed.length>1?'s':''}</summary><code>${c.mixed.map(e).join(', ')}</code></details>`:''}${c.opened.length?`<details><summary>${c.opened.length} open package${c.opened.length>1?'s':''}</summary><code>${c.opened.map(e).join(', ')}</code></details>`:''}</div>
+${c.closed.length?`<details><summary>${c.closed.length} closed package${c.closed.length>1?'s':''}</summary>${pk(c,c.closed)}</details>`:''}${c.mixed.length?`<details><summary>${c.mixed.length} partly open package${c.mixed.length>1?'s':''}</summary><code>${c.mixed.map(e).join(', ')}</code></details>`:''}${c.opened.length?`<details><summary>${c.opened.length} ${c.forced?`package${c.opened.length>1?'s':''} labelled open, counted as closed`:`open package${c.opened.length>1?'s':''}`}</summary>${pk(c,c.opened.filter(k=>c.sources[k]))}${c.opened.some(k=>!c.sources[k])?`<p>No public source page found for:</p>${pk(c,c.opened.filter(k=>!c.sources[k]))}`:''}</details>`:''}</div>
 <div><label>Importance<select id="i-${c.id}" data-id="${c.id}">${[5,4,3,2,1].map(n=>`<option ${n===w(c)?'selected':''}>${n}</option>`).join('')}</select></label></div></section>`).join('')
 }
+function pk(c,a){const n=k=>c.sources[k]?`<a href="${e(c.sources[k])}">${e(k)}</a>`:e(k),r=a.filter(k=>!c.notes[k])
+ return (r.length?`<code>${r.map(n).join(', ')}</code>`:'')+a.filter(k=>c.notes[k]).map(k=>`<p><code>${n(k)}</code>: ${e(c.notes[k])}</p>`).join('')}
 const save=()=>{try{localStorage.setItem(K,JSON.stringify(I))}catch{}}
 $('list').addEventListener('change',v=>{const t=v.target;if(!t.dataset.id)return;I[t.dataset.id]=+t.value;save();scores();list();$(t.id)?.focus()})
 $('reset').addEventListener('click',()=>{I={};save();scores();list()})
