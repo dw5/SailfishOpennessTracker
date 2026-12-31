@@ -2584,7 +2584,7 @@
    "id": "drivers",
    "name": "Phone maker's drivers",
    "layer": "Hardware",
-   "what": "Files from the chip and phone makers. The package says it's open, but most of the drivers inside are not. That's normal for hardware made for Android: most custom ROMs and Droidian depend on such drivers too.",
+   "what": "Files from the chip and phone makers. The package says it's open, but most of the drivers inside are not. That's normal for hardware made for Android: most Android custom ROMs depend on such drivers too, and so do Droidian and UBports' Ubuntu Touch on most phones.",
    "importance": 5,
    "open": 0,
    "share": 0.0,
